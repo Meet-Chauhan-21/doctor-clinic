@@ -1,613 +1,316 @@
 /**
  * Dr. Hitesh Chitroda - Senior Consultant Neurosurgeon
- * Main Application Logic & Interactivity
- * Pure Vanilla JavaScript (ES6+)
+ * Vanilla JavaScript, no dependencies.
  */
-
-document.addEventListener('DOMContentLoaded', () => {
+(() => {
   'use strict';
 
-  /* ------------------------------------------------------------------------
-     1. PRELOADER & INITIALIZATION
-     ------------------------------------------------------------------------ */
-  const preloader = document.getElementById('preloader');
-  if (preloader) {
-    window.addEventListener('load', () => {
-      setTimeout(() => {
-        preloader.classList.add('fade-out');
-      }, 300);
-    });
+  const WHATSAPP_NUMBER = '919876543210';
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Clinic open / closed (always in India time) ---------- */
+  const statusBadge = $('.live-status-badge');
+  const clinicStatus = $('.clinic-status');
+  function updateStatus() {
+    const ist = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
+    const open = ist.getDay() !== 0 && ist.getHours() >= 9 && ist.getHours() < 20;
+    statusBadge.classList.toggle('closed', !open);
+    statusBadge.textContent = open ? 'Open Now' : 'Closed (Opens 9 AM)';
+    clinicStatus.classList.toggle('open', open);
+    clinicStatus.textContent = open ? 'The clinic is open' : 'The clinic is closed. For emergencies, please call.';
   }
+  updateStatus();
+  setInterval(updateStatus, 60000);
 
-  /* ------------------------------------------------------------------------
-     2. LIVE CLINIC OPEN / CLOSED STATUS
-     ------------------------------------------------------------------------ */
-  function updateLiveClinicStatus() {
-    const statusBadges = document.querySelectorAll('.live-status-badge');
-    if (!statusBadges.length) return;
-
-    const now = new Date();
-    const day = now.getDay(); // 0 = Sunday, 1 = Monday, ..., 6 = Saturday
-    const hours = now.getHours();
-    
-    // Operating Hours: Mon-Sat 09:00 AM - 08:00 PM (9 to 20)
-    const isOpen = (day >= 1 && day <= 6) && (hours >= 9 && hours < 20);
-
-    statusBadges.forEach(badge => {
-      if (isOpen) {
-        badge.className = 'live-status-badge open';
-        badge.innerHTML = '<span class="dot"></span> Open Now (9 AM - 8 PM)';
-      } else {
-        badge.className = 'live-status-badge closed';
-        badge.innerHTML = '<span class="dot"></span> Closed (Opens 9 AM)';
-      }
-    });
+  /* ---------- Mobile menu ---------- */
+  const menu = $('.nav-menu');
+  const toggle = $('.nav-toggle');
+  function setMenu(open) {
+    menu.classList.toggle('open', open);
+    toggle.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
   }
-  updateLiveClinicStatus();
-  setInterval(updateLiveClinicStatus, 60000); // Check every minute
+  toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) { setMenu(false); closeSubs(); } });
 
-  /* ------------------------------------------------------------------------
-     3. DARK MODE THEME CONTROLLER
-     ------------------------------------------------------------------------ */
-  const themeToggleBtns = document.querySelectorAll('.theme-toggle-btn');
-  const storedTheme = localStorage.getItem('doctor_theme');
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-  let currentTheme = storedTheme || (prefersDark ? 'dark' : 'light');
-  document.documentElement.setAttribute('data-theme', currentTheme);
-  updateThemeIcons(currentTheme);
-
-  themeToggleBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      currentTheme = currentTheme === 'light' ? 'dark' : 'light';
-      document.documentElement.setAttribute('data-theme', currentTheme);
-      localStorage.setItem('doctor_theme', currentTheme);
-      updateThemeIcons(currentTheme);
-      showToast(`Switched to ${currentTheme === 'dark' ? 'Dark' : 'Light'} Mode`, 'info');
-    });
+  // Dropdowns: hover on desktop, arrow button for touch and keyboard
+  const navItems = $$('.nav-item');
+  function setSub(item, open) {
+    item.classList.toggle('open', open);
+    $('.nav-chevron', item).setAttribute('aria-expanded', String(open));
+  }
+  function closeSubs() { navItems.forEach((item) => setSub(item, false)); }
+  navItems.forEach((item) => $('.nav-chevron', item).addEventListener('click', () => {
+    const open = !item.classList.contains('open');
+    closeSubs();
+    setSub(item, open);
+  }));
+  document.addEventListener('click', (e) => { if (!e.target.closest('.navbar')) { setMenu(false); closeSubs(); } });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeSubs();
+    if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); toggle.focus(); }
   });
 
-  function updateThemeIcons(theme) {
-    themeToggleBtns.forEach(btn => {
-      const icon = btn.querySelector('i');
-      if (icon) {
-        icon.className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
-      }
-    });
-  }
+  /* ---------- Search and information panel ---------- */
+  $$('[data-open]').forEach((btn) => btn.addEventListener('click', () => {
+    setMenu(false);
+    document.getElementById(btn.dataset.open).showModal();
+  }));
+  $$('dialog').forEach((d) => d.addEventListener('click', (e) => {
+    if (e.target === d || e.target.closest('[data-close]')) d.close();
+  }));
 
-  /* ------------------------------------------------------------------------
-     4. CUSTOM CURSOR (DESKTOP ONLY)
-     ------------------------------------------------------------------------ */
-  if (window.innerWidth > 1024) {
-    document.body.classList.add('custom-cursor-active');
-    const cursorDot = document.querySelector('.custom-cursor-dot');
-    const cursorOutline = document.querySelector('.custom-cursor-outline');
+  const searchDialog = $('#searchDialog');
+  const searchInput = $('#siteSearch');
+  const results = $('.search-results');
+  const searchIndex = [
+    ...$$('.service-card').map((el) => ({ el, title: $('h3', el).textContent, type: 'Service' })),
+    ...$$('.condition-item').map((el) => ({ el, title: $('h4', el).textContent, type: 'Condition' })),
+    ...$$('.faq-item').map((el) => ({ el, title: $('.faq-question', el).textContent.trim(), type: 'FAQ' })),
+  ].map((entry) => ({ ...entry, text: entry.el.textContent.toLowerCase() }));
 
-    if (cursorDot && cursorOutline) {
-      window.addEventListener('mousemove', (e) => {
-        const posX = e.clientX;
-        const posY = e.clientY;
-
-        cursorDot.style.left = `${posX}px`;
-        cursorDot.style.top = `${posY}px`;
-
-        cursorOutline.animate({
-          left: `${posX}px`,
-          top: `${posY}px`
-        }, { duration: 250, fill: 'forwards' });
+  function renderResults() {
+    const words = searchInput.value.toLowerCase().split(/\s+/).filter(Boolean);
+    results.replaceChildren();
+    if (!words.length) return;
+    const hits = searchIndex.filter((entry) => words.every((w) => entry.text.includes(w))).slice(0, 8);
+    if (!hits.length) {
+      const p = document.createElement('p');
+      p.textContent = 'No match found. Please call or message the clinic.';
+      results.append(p);
+    }
+    hits.forEach(({ el, title, type }) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      const small = document.createElement('small');
+      a.href = '#';
+      a.textContent = title;
+      small.textContent = type;
+      a.append(small);
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        searchDialog.close();
+        if (el.classList.contains('faq-item')) faqItems.forEach((item) => setFaq(item, item === el));
+        el.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
       });
-
-      const interactiveElements = document.querySelectorAll('a, button, input, select, textarea, .gallery-item, .faq-question');
-      interactiveElements.forEach(el => {
-        el.addEventListener('mouseenter', () => document.body.classList.add('custom-cursor-hover'));
-        el.addEventListener('mouseleave', () => document.body.classList.remove('custom-cursor-hover'));
-      });
-    }
-  }
-
-  /* ------------------------------------------------------------------------
-     5. STICKY NAVBAR & NAVIGATION DRAWER
-     ------------------------------------------------------------------------ */
-  const navbar = document.querySelector('.navbar');
-  const mobileHamburger = document.querySelector('.mobile-hamburger');
-  const navMenu = document.querySelector('.nav-menu');
-  const navLinks = document.querySelectorAll('.nav-link');
-  const scrollProgressBar = document.querySelector('.scroll-progress-bar');
-  const backToTopBtn = document.querySelector('.back-to-top');
-
-  window.addEventListener('scroll', () => {
-    const scrollY = window.scrollY;
-    
-    // Sticky Header Styling
-    if (navbar) {
-      if (scrollY > 40) {
-        navbar.classList.add('scrolled');
-      } else {
-        navbar.classList.remove('scrolled');
-      }
-    }
-
-    // Scroll Progress Bar
-    if (scrollProgressBar) {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = (scrollY / docHeight) * 100;
-      scrollProgressBar.style.width = `${progress}%`;
-    }
-
-    // Back to Top Button Visibility
-    if (backToTopBtn) {
-      if (scrollY > 400) {
-        backToTopBtn.classList.add('visible');
-      } else {
-        backToTopBtn.classList.remove('visible');
-      }
-    }
-
-    // Active Nav Link Highlighting
-    highlightActiveNavLink();
-  });
-
-  // Mobile Hamburger Toggle
-  if (mobileHamburger && navMenu) {
-    mobileHamburger.addEventListener('click', () => {
-      mobileHamburger.classList.toggle('active');
-      navMenu.classList.toggle('active');
-    });
-
-    // Close menu when clicking a link
-    navLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        mobileHamburger.classList.remove('active');
-        navMenu.classList.remove('active');
-      });
+      li.append(a);
+      results.append(li);
     });
   }
+  searchInput.addEventListener('input', renderResults);
 
-  function highlightActiveNavLink() {
-    const sections = document.querySelectorAll('section[id]');
-    const scrollPosition = window.scrollY + 120;
+  /* ---------- Scroll: progress, active link, back to top ---------- */
+  const progress = $('.scroll-progress-bar');
+  const backToTop = $('.back-to-top');
+  const navbar = $('.navbar');
+  const links = $$('.nav-link');
+  // "Pages" is only a menu heading, so it is not tracked
+  const targets = links.map((l) => (l.textContent === 'Pages' ? null : $(l.getAttribute('href'))));
+  let ticking = false;
+  function onScroll() {
+    ticking = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    progress.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    backToTop.classList.toggle('visible', scrollY > 600);
+    navbar.classList.toggle('scrolled', scrollY > 40);
+    let current = 0;
+    targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top <= 140) current = i; });
+    links.forEach((l, i) => l.classList.toggle('active', i === current));
+  }
+  addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
+  backToTop.addEventListener('click', () => scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' }));
 
-    sections.forEach(section => {
-      const sectionTop = section.offsetTop;
-      const sectionHeight = section.offsetHeight;
-      const sectionId = section.getAttribute('id');
+  /* ---------- Reveal on scroll + counters ---------- */
+  function onceVisible(elements, callback, threshold) {
+    const io = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (entry.isIntersecting) { io.unobserve(entry.target); callback(entry.target); }
+    }), { threshold });
+    elements.forEach((el) => io.observe(el));
+  }
+  onceVisible($$('.reveal'), (el) => el.classList.add('revealed'), 0.08);
 
-      if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-        navLinks.forEach(link => {
-          link.classList.remove('active');
-          if (link.getAttribute('href') === `#${sectionId}`) {
-            link.classList.add('active');
-          }
-        });
-      }
-    });
+  if (!reducedMotion) {
+    onceVisible($$('.stat-num'), (el) => {
+      const target = Number(el.dataset.target);
+      const start = performance.now();
+      (function step(now) {
+        const p = Math.min(Math.max((now - start) / 1400, 0), 1);
+        el.textContent = Math.round(target * (1 - (1 - p) ** 3)).toLocaleString('en-IN') + el.dataset.suffix;
+        if (p < 1) requestAnimationFrame(step);
+      })(start);
+    }, 0.5);
   }
 
-  // Back to Top Click
-  if (backToTopBtn) {
-    backToTopBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+  /* ---------- Services: open one at a time ---------- */
+  const serviceCards = $$('.service-card');
+  function setService(card, open) {
+    const btn = $('.service-toggle', card);
+    card.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    $('span', btn).textContent = open ? 'Show less' : 'Read more';
+  }
+  serviceCards.forEach((card) => $('.service-toggle', card).addEventListener('click', () => {
+    const open = !card.classList.contains('open');
+    serviceCards.forEach((other) => setService(other, other === card && open));
+  }));
+
+  /* ---------- Hero card: the text changes by itself ---------- */
+  const quoteCard = $('.hero-quote');
+  const quotes = $$('.quote-slides p');
+  let quote = 0;
+  if (!reducedMotion) {
+    setInterval(() => {
+      if (document.hidden || quoteCard.matches(':hover')) return;
+      const last = quotes[quote];
+      quote = (quote + 1) % quotes.length;
+      last.classList.replace('on', 'out');
+      quotes[quote].classList.add('on');
+      setTimeout(() => last.classList.remove('out'), 600);
+    }, 5000);
   }
 
-  /* ------------------------------------------------------------------------
-     6. HERO SECTION TYPING TEXT ANIMATION
-     ------------------------------------------------------------------------ */
-  const typingElement = document.getElementById('typing-text');
-  if (typingElement) {
-    const phrases = [
-      "Providing advanced diagnosis, consultation, and surgical care with a patient-first approach.",
-      "Specialized in Minimally Invasive Spine Surgery & Complex Brain Tumor Evaluation.",
-      "Dedicated to Excellence in Brain, Spine & Neurological Health Care."
-    ];
-    let phraseIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
+  /* ---------- Conditions: point at one, see where it is ---------- */
+  const conditionItems = $$('.condition-item');
+  function showPart(part) {
+    conditionItems.forEach((el) => el.classList.toggle('active', el.dataset.part === part));
+    $$('.anatomy [data-part]').forEach((el) => el.classList.toggle('active', el.dataset.part === part));
+    $$('.a-dot').forEach((el) => el.classList.toggle('active', el.dataset.for === part));
+  }
+  [...conditionItems, ...$$('.a-dot')].forEach((el) => ['pointerenter', 'click'].forEach((type) =>
+    el.addEventListener(type, () => showPart(el.dataset.part || el.dataset.for))));
+  showPart('tumor');
 
-    function typeEffect() {
-      const currentPhrase = phrases[phraseIndex];
+  /* ---------- Gallery lightbox ---------- */
+  const lightbox = $('#lightbox');
+  $$('.gallery-item').forEach((item) => item.addEventListener('click', () => {
+    const img = $('img', item);
+    const big = $('img', lightbox);
+    big.src = img.src;
+    big.alt = img.alt;
+    lightbox.showModal();
+  }));
 
-      if (isDeleting) {
-        typingElement.textContent = currentPhrase.substring(0, charIndex - 1);
-        charIndex--;
-      } else {
-        typingElement.textContent = currentPhrase.substring(0, charIndex + 1);
-        charIndex++;
-      }
+  /* ---------- Reviews slider (swipe, or the two arrows) ---------- */
+  const track = $('.testimonials-track');
+  const slides = $$('.testimonial-card', track);
+  const slideLeft = (s) => s.offsetLeft - (track.clientWidth - s.offsetWidth) / 2;
+  const currentSlide = () => slides.reduce((best, s, i) =>
+    (Math.abs(slideLeft(s) - track.scrollLeft) < Math.abs(slideLeft(slides[best]) - track.scrollLeft) ? i : best), 0);
+  function goToSlide(i, behavior) {
+    track.scrollTo({ left: slideLeft(slides[(i + slides.length) % slides.length]), behavior });
+  }
+  $$('.slider-nav button').forEach((btn) => btn.addEventListener('click', () =>
+    goToSlide(currentSlide() + Number(btn.dataset.dir), reducedMotion ? 'auto' : 'smooth')));
+  const markSlide = () => { const c = currentSlide(); slides.forEach((s, i) => s.classList.toggle('active', i === c)); };
+  track.addEventListener('scroll', markSlide, { passive: true });
+  if (matchMedia('(min-width: 700px)').matches) goToSlide(1, 'auto');
+  markSlide();
 
-      let typeSpeed = isDeleting ? 30 : 60;
+  /* ---------- FAQ accordion ---------- */
+  const faqItems = $$('.faq-item');
+  function setFaq(item, open) {
+    item.classList.toggle('active', open);
+    $('.faq-question', item).setAttribute('aria-expanded', String(open));
+  }
+  faqItems.forEach((item) => $('.faq-question', item).addEventListener('click', () => {
+    const open = !item.classList.contains('active');
+    faqItems.forEach((other) => setFaq(other, other === item && open));
+  }));
+  if (faqItems[0]) setFaq(faqItems[0], true);
 
-      if (!isDeleting && charIndex === currentPhrase.length) {
-        typeSpeed = 2500; // Pause at end of phrase
-        isDeleting = true;
-      } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        phraseIndex = (phraseIndex + 1) % phrases.length;
-        typeSpeed = 500;
-      }
+  // Article cards open the matching answer
+  $$('[data-faq]').forEach((link) => link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = document.getElementById(`faq-${link.dataset.faq}`).closest('.faq-item');
+    faqItems.forEach((item) => setFaq(item, item === target));
+    target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
+    $('.faq-question', target).focus({ preventScroll: true });
+  }));
 
-      setTimeout(typeEffect, typeSpeed);
-    }
-    typeEffect();
+  /* ---------- Appointment form -> WhatsApp ---------- */
+  const form = $('#appointmentForm');
+  const field = (id) => document.getElementById(id);
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  field('appointmentDate').min = today;
+
+  // Accepts 9876543210, 09876543210 and +91 98765 43210
+  const phoneDigits = (v) => v.replace(/\D/g, '').replace(/^(?:91|0)(?=\d{10}$)/, '');
+
+  const rules = {
+    patientName: [(v) => v !== '', 'Please enter patient full name'],
+    patientAge: [(v) => Number(v) >= 1 && Number(v) <= 120, 'Please enter a valid age'],
+    patientGender: [(v) => v !== '', 'Please select gender'],
+    patientPhone: [(v) => /^\d{10}$/.test(phoneDigits(v)), 'Please enter a valid 10-digit mobile number'],
+    appointmentDate: [(v) => v >= today, 'Please select today or a later date'],
+    appointmentTime: [(v) => v !== '', 'Please select preferred time'],
+    patientSymptoms: [(v) => v !== '', 'Please describe your symptoms'],
+  };
+
+  function validate(id) {
+    const [test, message] = rules[id];
+    const input = field(id);
+    const ok = test(input.value.trim());
+    input.classList.toggle('invalid', !ok);
+    input.setAttribute('aria-invalid', String(!ok));
+    field(`${id}-error`).textContent = ok ? '' : message;
+    return ok;
   }
 
-  /* ------------------------------------------------------------------------
-     7. SCROLL REVEAL & COUNTER ANIMATIONS (IntersectionObserver)
-     ------------------------------------------------------------------------ */
-  const revealElements = document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right, .reveal-scale');
-  
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('revealed');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15 });
+  Object.keys(rules).forEach((id) => field(id).addEventListener('input', () => {
+    if (field(id).classList.contains('invalid')) validate(id);
+  }));
 
-  revealElements.forEach(el => revealObserver.observe(el));
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const failed = Object.keys(rules).filter((id) => !validate(id));
+    if (failed.length) { field(failed[0]).focus(); return; }
 
-  // Stat Counters Animation
-  const counterElements = document.querySelectorAll('.trust-badge-num, .stat-counter');
-  let countersTriggered = false;
-
-  const counterObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting && !countersTriggered) {
-        countersTriggered = true;
-        animateCounters();
-      }
-    });
-  }, { threshold: 0.5 });
-
-  const statsContainer = document.querySelector('.hero-trust-badges');
-  if (statsContainer) counterObserver.observe(statsContainer);
-
-  function animateCounters() {
-    counterElements.forEach(counter => {
-      const targetStr = counter.getAttribute('data-target') || counter.textContent;
-      const targetNum = parseInt(targetStr.replace(/\D/g, ''), 10);
-      const suffix = targetStr.replace(/[0-9]/g, '');
-
-      if (isNaN(targetNum)) return;
-
-      let current = 0;
-      const duration = 2000;
-      const stepTime = 30;
-      const increment = Math.ceil(targetNum / (duration / stepTime));
-
-      const timer = setInterval(() => {
-        current += increment;
-        if (current >= targetNum) {
-          counter.textContent = `${targetNum.toLocaleString()}${suffix}`;
-          clearInterval(timer);
-        } else {
-          counter.textContent = `${current.toLocaleString()}${suffix}`;
-        }
-      }, stepTime);
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     8. CLINIC GALLERY LIGHTBOX
-     ------------------------------------------------------------------------ */
-  const galleryItems = document.querySelectorAll('.gallery-item');
-  const lightboxModal = document.getElementById('lightbox-modal');
-  const lightboxImg = document.getElementById('lightbox-img');
-  const lightboxClose = document.querySelector('.lightbox-close');
-
-  if (galleryItems.length && lightboxModal && lightboxImg) {
-    galleryItems.forEach(item => {
-      item.addEventListener('click', () => {
-        const img = item.querySelector('img');
-        if (img) {
-          lightboxImg.src = img.src;
-          lightboxImg.alt = img.alt || 'Clinic Photo';
-          lightboxModal.classList.add('active');
-        }
-      });
-    });
-
-    if (lightboxClose) {
-      lightboxClose.addEventListener('click', closeLightbox);
-    }
-
-    lightboxModal.addEventListener('click', (e) => {
-      if (e.target === lightboxModal) closeLightbox();
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && lightboxModal.classList.contains('active')) {
-        closeLightbox();
-      }
-    });
-  }
-
-  function closeLightbox() {
-    if (lightboxModal) lightboxModal.classList.remove('active');
-  }
-
-  /* ------------------------------------------------------------------------
-     9. TESTIMONIALS SLIDER (DRAG & TOUCH SUPPORT)
-     ------------------------------------------------------------------------ */
-  const sliderTrack = document.querySelector('.slider-track');
-  const testimonials = document.querySelectorAll('.testimonial-card');
-  const prevBtn = document.querySelector('.slider-btn.prev');
-  const nextBtn = document.querySelector('.slider-btn.next');
-  const dotsContainer = document.querySelector('.slider-dots');
-
-  if (sliderTrack && testimonials.length) {
-    let currentIndex = 0;
-    let autoSlideInterval;
-
-    // Build Dots
-    if (dotsContainer) {
-      dotsContainer.innerHTML = '';
-      testimonials.forEach((_, i) => {
-        const dot = document.createElement('div');
-        dot.className = `dot-btn ${i === 0 ? 'active' : ''}`;
-        dot.addEventListener('click', () => goToSlide(i));
-        dotsContainer.appendChild(dot);
-      });
-    }
-
-    function updateSlider() {
-      sliderTrack.style.transform = `translateX(-${currentIndex * 100}%)`;
-      const dots = document.querySelectorAll('.dot-btn');
-      dots.forEach((dot, index) => {
-        dot.classList.toggle('active', index === currentIndex);
-      });
-    }
-
-    function goToSlide(index) {
-      currentIndex = index;
-      if (currentIndex < 0) currentIndex = testimonials.length - 1;
-      if (currentIndex >= testimonials.length) currentIndex = 0;
-      updateSlider();
-      resetAutoSlide();
-    }
-
-    if (prevBtn) prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
-    if (nextBtn) nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
-
-    // Touch Swipe Support
-    let touchStartX = 0;
-    let touchEndX = 0;
-
-    sliderTrack.addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-    });
-
-    sliderTrack.addEventListener('touchend', (e) => {
-      touchEndX = e.changedTouches[0].screenX;
-      handleSwipe();
-    });
-
-    function handleSwipe() {
-      if (touchEndX < touchStartX - 50) goToSlide(currentIndex + 1);
-      if (touchEndX > touchStartX + 50) goToSlide(currentIndex - 1);
-    }
-
-    function startAutoSlide() {
-      autoSlideInterval = setInterval(() => goToSlide(currentIndex + 1), 6000);
-    }
-
-    function resetAutoSlide() {
-      clearInterval(autoSlideInterval);
-      startAutoSlide();
-    }
-
-    startAutoSlide();
-  }
-
-  /* ------------------------------------------------------------------------
-     10. FAQ ACCORDION
-     ------------------------------------------------------------------------ */
-  const faqItems = document.querySelectorAll('.faq-item');
-
-  faqItems.forEach(item => {
-    const question = item.querySelector('.faq-question');
-    const answer = item.querySelector('.faq-answer');
-
-    if (question && answer) {
-      question.addEventListener('click', () => {
-        const isActive = item.classList.contains('active');
-
-        // Close other accordion items
-        faqItems.forEach(otherItem => {
-          otherItem.classList.remove('active');
-          const otherAnswer = otherItem.querySelector('.faq-answer');
-          if (otherAnswer) otherAnswer.style.maxHeight = null;
-        });
-
-        if (!isActive) {
-          item.classList.add('active');
-          answer.style.maxHeight = answer.scrollHeight + 'px';
-        }
-      });
-    }
-  });
-
-  /* ------------------------------------------------------------------------
-     11. APPOINTMENT FORM VALIDATION & WHATSAPP GENERATOR
-     ------------------------------------------------------------------------ */
-  const appointmentForm = document.getElementById('appointmentForm');
-  const dateInput = document.getElementById('appointmentDate');
-
-  // Enforce Minimum Date = Today
-  if (dateInput) {
-    const todayStr = new Date().toISOString().split('T')[0];
-    dateInput.min = todayStr;
-  }
-
-  if (appointmentForm) {
-    appointmentForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-
-      const name = document.getElementById('patientName').value.trim();
-      const age = document.getElementById('patientAge').value.trim();
-      const gender = document.getElementById('patientGender').value;
-      const phone = document.getElementById('patientPhone').value.trim();
-      const date = document.getElementById('appointmentDate').value;
-      const time = document.getElementById('appointmentTime').value;
-      const symptoms = document.getElementById('patientSymptoms').value.trim();
-
-      // Form Validation Rules
-      let isValid = true;
-
-      if (!name) {
-        showFieldError('patientName', 'Please enter patient full name');
-        isValid = false;
-      } else {
-        clearFieldError('patientName');
-      }
-
-      if (!age || isNaN(age) || age <= 0 || age > 120) {
-        showFieldError('patientAge', 'Please enter a valid age');
-        isValid = false;
-      } else {
-        clearFieldError('patientAge');
-      }
-
-      if (!gender) {
-        showFieldError('patientGender', 'Please select gender');
-        isValid = false;
-      } else {
-        clearFieldError('patientGender');
-      }
-
-      const phoneRegex = /^[0-9]{10}$/;
-      if (!phone || !phoneRegex.test(phone.replace(/\D/g, ''))) {
-        showFieldError('patientPhone', 'Please enter a valid 10-digit mobile number');
-        isValid = false;
-      } else {
-        clearFieldError('patientPhone');
-      }
-
-      if (!date) {
-        showFieldError('appointmentDate', 'Please select an appointment date');
-        isValid = false;
-      } else {
-        clearFieldError('appointmentDate');
-      }
-
-      if (!time) {
-        showFieldError('appointmentTime', 'Please select preferred time');
-        isValid = false;
-      } else {
-        clearFieldError('appointmentTime');
-      }
-
-      if (!symptoms) {
-        showFieldError('patientSymptoms', 'Please describe your symptoms');
-        isValid = false;
-      } else {
-        clearFieldError('patientSymptoms');
-      }
-
-      if (!isValid) return;
-
-      // Format WhatsApp Message
-      const doctorWhatsAppNumber = "919876543210"; // Official WhatsApp Number
-      
-      const whatsappMessage = `Hello Doctor,
+    const value = (id) => field(id).value.trim();
+    const message = `Hello Doctor,
 
 I would like to book an appointment.
 
-Patient Name: ${name}
-Age: ${age}
-Gender: ${gender}
-Phone Number: ${phone}
-Preferred Date: ${date}
-Preferred Time: ${time}
-Symptoms: ${symptoms}
+Patient Name: ${value('patientName')}
+Age: ${value('patientAge')}
+Gender: ${value('patientGender')}
+Phone Number: ${value('patientPhone')}
+Preferred Date: ${value('appointmentDate')}
+Preferred Time: ${value('appointmentTime')}
+Symptoms: ${value('patientSymptoms')}
 
 Thank you.`;
 
-      const encodedMessage = encodeURIComponent(whatsappMessage);
-      const whatsappURL = `https://wa.me/${doctorWhatsAppNumber}?text=${encodedMessage}`;
-
-      showToast('Appointment request generated! Redirecting to WhatsApp...', 'success');
-
-      setTimeout(() => {
-        window.open(whatsappURL, '_blank');
-        appointmentForm.reset();
-      }, 1200);
-    });
-  }
-
-  function showFieldError(fieldId, errorMsgText) {
-    const input = document.getElementById(fieldId);
-    if (!input) return;
-    input.classList.add('invalid');
-    const errorEl = input.parentElement.querySelector('.error-msg');
-    if (errorEl) {
-      errorEl.textContent = errorMsgText;
-      errorEl.classList.add('visible');
-    }
-  }
-
-  function clearFieldError(fieldId) {
-    const input = document.getElementById(fieldId);
-    if (!input) return;
-    input.classList.remove('invalid');
-    const errorEl = input.parentElement.querySelector('.error-msg');
-    if (errorEl) {
-      errorEl.classList.remove('visible');
-    }
-  }
-
-  /* ------------------------------------------------------------------------
-     12. BUTTON RIPPLE EFFECT
-     ------------------------------------------------------------------------ */
-  const rippleButtons = document.querySelectorAll('.btn-ripple');
-  rippleButtons.forEach(button => {
-    button.addEventListener('click', function (e) {
-      const circle = document.createElement('span');
-      const diameter = Math.max(this.clientWidth, this.clientHeight);
-      const radius = diameter / 2;
-
-      const rect = this.getBoundingClientRect();
-      circle.style.width = circle.style.height = `${diameter}px`;
-      circle.style.left = `${e.clientX - rect.left - radius}px`;
-      circle.style.top = `${e.clientY - rect.top - radius}px`;
-      circle.classList.add('ripple');
-
-      const existingRipple = this.querySelector('.ripple');
-      if (existingRipple) existingRipple.remove();
-
-      this.appendChild(circle);
-    });
+    // Opened directly inside the click so popup blockers allow it
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+    showToast('Opening WhatsApp. Press send there to confirm your request.');
   });
 
-  /* ------------------------------------------------------------------------
-     13. TOAST NOTIFICATION UTILITY
-     ------------------------------------------------------------------------ */
-  function showToast(message, type = 'info') {
-    let toastContainer = document.getElementById('toast-container');
-    if (!toastContainer) {
-      toastContainer = document.createElement('div');
-      toastContainer.id = 'toast-container';
-      document.body.appendChild(toastContainer);
-    }
+  /* ---------- Footer: call me back (sent through WhatsApp) ---------- */
+  $('#callbackForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const phone = field('callbackPhone').value.trim();
+    const ok = /^\d{10}$/.test(phoneDigits(phone));
+    field('callbackError').textContent = ok ? '' : 'Please enter a valid 10-digit mobile number';
+    if (!ok) { field('callbackPhone').focus(); return; }
+    const text = `Hello Doctor, please call me back on ${phone}.`;
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    showToast('Opening WhatsApp. Press send there to confirm your request.');
+  });
 
-    const toast = document.createElement('div');
-    toast.className = `toast toast-${type}`;
-    
-    let iconClass = 'fa-circle-info';
-    if (type === 'success') iconClass = 'fa-circle-check';
-    if (type === 'error') iconClass = 'fa-circle-xmark';
-
-    toast.innerHTML = `<i class="fa-solid ${iconClass}"></i> <span>${message}</span>`;
-    toastContainer.appendChild(toast);
-
-    setTimeout(() => {
-      toast.style.opacity = '0';
-      toast.style.transform = 'translateX(100%)';
-      toast.style.transition = 'all 0.3s ease';
-      setTimeout(() => toast.remove(), 300);
-    }, 3500);
+  /* ---------- Toast ---------- */
+  const toast = $('.toast');
+  let toastTimer;
+  function showToast(text) {
+    toast.textContent = text;
+    toast.classList.add('visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('visible'), 5000);
   }
-
-});
+})();

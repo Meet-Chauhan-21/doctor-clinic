@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="ie=edge">
   
   <!-- SEO Primary Meta Tags -->
   <title>Dr. Hitesh Chitroda | Senior Consultant Neurosurgeon</title>
@@ -18,25 +17,32 @@
   <meta property="og:url" content="https://drhiteshchitroda.com/">
   <meta property="og:title" content="Dr. Hitesh Chitroda | Senior Consultant Neurosurgeon">
   <meta property="og:description" content="Official website of Dr. Hitesh Chitroda, Senior Consultant Neurosurgeon. Advanced brain and spine surgical care.">
-  <meta property="og:image" content="images/doctor.png">
+  <meta property="og:image" content="https://drhiteshchitroda.com/images/doctor-cutout.webp">
 
   <!-- Twitter Card -->
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:url" content="https://drhiteshchitroda.com/">
   <meta property="twitter:title" content="Dr. Hitesh Chitroda | Senior Consultant Neurosurgeon">
   <meta property="twitter:description" content="Official website of Dr. Hitesh Chitroda, Senior Consultant Neurosurgeon. Advanced brain and spine surgical care.">
-  <meta property="twitter:image" content="images/doctor.png">
+  <meta property="twitter:image" content="https://drhiteshchitroda.com/images/doctor-cutout.webp">
+
+  <meta name="theme-color" content="#03192F">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="images/favicon.png">
 
+  <!-- Main hero photo: load first -->
+  <link rel="preload" as="image" href="images/doctor-cutout.webp" type="image/webp">
+
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 
   <!-- Font Awesome 6 CDN -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>document.documentElement.classList.add('js')</script>
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="css/style.css">
@@ -53,7 +59,7 @@
         "medicalSpecialty": "Neurosurgery",
         "jobTitle": "Senior Consultant Neurosurgeon",
         "description": "Dr. Hitesh Chitroda is a Senior Consultant Neurosurgeon specializing in advanced brain, spine, and minimally invasive neurosurgical procedures.",
-        "image": "images/doctor.png",
+        "image": "https://drhiteshchitroda.com/images/doctor-cutout.webp",
         "telephone": "+919876543210",
         "email": "contact@drhiteshchitroda.com",
         "address": {
@@ -99,643 +105,578 @@
   </script>
 </head>
 <body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="scroll-progress-bar" aria-hidden="true"></div>
 
-  <!-- Custom Cursor Elements (Desktop Only) -->
-  <div class="custom-cursor-dot"></div>
-  <div class="custom-cursor-outline"></div>
-
-  <!-- Preloader -->
-  <div id="preloader">
-    <div class="loader-heartbeat">
-      <svg viewBox="0 0 100 100">
-        <path d="M10 50 Q 25 50 35 50 T 45 20 T 55 80 T 65 35 T 75 50 T 90 50" />
-      </svg>
-    </div>
-    <div class="loader-text">Dr. Hitesh Chitroda</div>
-  </div>
-
-  <!-- Reading Progress Bar -->
-  <div class="scroll-progress-bar"></div>
-
-  <!-- Top Emergency Notice Bar -->
-  <div class="top-notice-bar">
-    <div class="container top-notice-content">
-      <div class="top-notice-info">
-        <span><i class="fa-solid fa-clock"></i> Mon - Sat: 9:00 AM - 8:00 PM</span>
-        <span><i class="fa-solid fa-phone"></i> Emergency: +91 98765 43210</span>
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="container wide topbar-inner">
+      <div class="topbar-left">
+        <a href="tel:+919876543210"><i aria-hidden="true" class="fa-solid fa-phone"></i> <span class="topbar-long">Emergency:</span> +91 98765 43210</a>
+        <span class="topbar-hours"><i aria-hidden="true" class="fa-regular fa-clock"></i> Mon - Sat: 9:00 AM - 8:00 PM</span>
       </div>
-      <div class="live-status-badge open">
-        <span class="dot"></span> Open Now (9 AM - 8 PM)
+      <div class="topbar-right">
+        <span class="live-status-badge"></span>
+        <a class="topbar-mail" href="mailto:contact@drhiteshchitroda.com"><i aria-hidden="true" class="fa-solid fa-envelope"></i> contact@drhiteshchitroda.com</a>
       </div>
     </div>
   </div>
 
-  <!-- 1. Sticky Navigation Bar -->
+  <!-- 1. Header -->
   <header class="navbar">
-    <div class="container nav-container">
-      <a href="#home" class="nav-logo" aria-label="Home">
-        <div class="nav-logo-icon">
-          <i class="fa-solid fa-brain"></i>
-        </div>
-        <div class="nav-logo-text">
-          <span class="nav-logo-title">Dr. Hitesh Chitroda</span>
-          <span class="nav-logo-subtitle">Neurosurgeon</span>
-        </div>
-      </a>
-
-      <nav class="nav-menu">
-        <a href="#home" class="nav-link active">Home</a>
-        <a href="#about" class="nav-link">About</a>
-        <a href="#services" class="nav-link">Services</a>
-        <a href="#conditions" class="nav-link">Conditions</a>
-        <a href="#gallery" class="nav-link">Clinic</a>
-        <a href="#contact" class="nav-link">Contact</a>
-      </nav>
-
-      <div class="nav-actions">
-        <button class="theme-toggle-btn" aria-label="Toggle Dark Mode" id="themeToggle">
-          <i class="fa-solid fa-moon"></i>
-        </button>
-        <a href="#appointment" class="btn btn-primary btn-ripple">
-          <span>Book Appointment</span>
-          <i class="fa-solid fa-calendar-check"></i>
+    <div class="container wide">
+      <div class="nav-container">
+        <a href="#home" class="nav-logo">
+          <span class="nav-logo-dr">Dr.</span>
+          <span class="nav-logo-text">
+            <span class="nav-logo-title">Hitesh <b>Chitroda</b></span>
+            <span class="nav-logo-subtitle">Neurosurgeon</span>
+          </span>
         </a>
-        <div class="mobile-hamburger" aria-label="Toggle Mobile Menu">
-          <span></span>
-          <span></span>
-          <span></span>
+        <nav class="nav-menu" id="navMenu" aria-label="Main">
+          <a href="#home" class="nav-link active">Home</a>
+          <a href="#about" class="nav-link">About</a>
+          <div class="nav-item">
+            <a href="#services" class="nav-link">Services</a>
+            <button type="button" class="nav-chevron" aria-expanded="false" aria-label="Show Services menu"><i aria-hidden="true" class="fa-solid fa-chevron-down"></i></button>
+            <div class="nav-sub">
+              <a href="#service-1">Brain Tumor &amp; Lesion Surgery</a>
+              <a href="#service-2">Minimally Invasive Spine Surgery</a>
+              <a href="#service-3">Stroke &amp; Brain Hemorrhage Care</a>
+              <a href="#service-4">Head &amp; Spinal Trauma Care</a>
+              <a href="#service-5">Complex Spine Reconstruction</a>
+              <a href="#service-6">Consultation &amp; 2nd Opinion</a>
+            </div>
+          </div>
+          <div class="nav-item">
+            <a href="#conditions" class="nav-link">Pages</a>
+            <button type="button" class="nav-chevron" aria-expanded="false" aria-label="Show Pages menu"><i aria-hidden="true" class="fa-solid fa-chevron-down"></i></button>
+            <div class="nav-sub">
+              <a href="#conditions">Conditions We Treat</a>
+              <a href="#qualifications">Qualifications</a>
+              <a href="#journey">Patient Journey</a>
+              <a href="#gallery">Clinic Gallery</a>
+              <a href="#reviews">Patient Reviews</a>
+              <a href="#online-consultation">Online Consultation</a>
+              <a href="#faq">FAQs</a>
+            </div>
+          </div>
+          <a href="#blog" class="nav-link">Blog</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+        <div class="nav-tools">
+          <button type="button" class="nav-tool" data-open="searchDialog" aria-label="Search"><i aria-hidden="true" class="fa-solid fa-magnifying-glass"></i></button>
+          <button type="button" class="nav-tool nav-info" data-open="infoDialog" aria-label="Clinic information"><span></span><span></span><span></span></button>
+          <a href="#appointment" class="btn btn-lime nav-cta">Book Appointment</a>
+          <button type="button" class="nav-tool nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
         </div>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- 2. Hero Section -->
+  <!-- Search -->
+  <dialog id="searchDialog" class="search-dialog" aria-label="Search this site">
+    <label for="siteSearch">Search services, conditions and answers</label>
+    <div class="search-field"><i aria-hidden="true" class="fa-solid fa-magnifying-glass"></i><input type="search" id="siteSearch" placeholder="e.g. slip disc, headache" autocomplete="off"><button type="button" data-close aria-label="Close search"><i aria-hidden="true" class="fa-solid fa-xmark"></i></button></div>
+    <ul class="search-results"></ul>
+  </dialog>
+
+  <!-- Clinic information panel -->
+  <dialog id="infoDialog" class="info-dialog" aria-label="Clinic information">
+    <button type="button" data-close aria-label="Close"><i aria-hidden="true" class="fa-solid fa-xmark"></i></button>
+    <h2>Dr. Hitesh Chitroda</h2>
+    <p>Senior Consultant Neurosurgeon with over 15 years of surgical excellence in managing complex brain and spine disorders.</p>
+    <h3>Location</h3>
+    <p>Suite 402, Apex Neuro Care &amp; Hospital, Science City Road, Ahmedabad, Gujarat 380060</p>
+    <h3>Working Hours</h3>
+    <p>Monday - Saturday: 09:00 AM - 08:00 PM<br>Sunday: Emergency Cases Only</p>
+    <h3>Contact</h3>
+    <p><a href="tel:+919876543210">+91 98765 43210</a><br><a href="mailto:contact@drhiteshchitroda.com">contact@drhiteshchitroda.com</a></p>
+    <a href="https://wa.me/919876543210?text=Hello%20Doctor,%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer" class="btn btn-primary">Send Message <i aria-hidden="true" class="fa-solid fa-arrow-right arrow"></i></a>
+  </dialog>
+
+  <main id="main">
+    <!-- 2. Hero -->
     <section id="home" class="hero-section">
+      <span class="hero-ring" aria-hidden="true"></span>
+      <svg class="hero-ecg" viewBox="0 0 1000 300" fill="none" aria-hidden="true"><path d="M0 190h560l14 22 26-50 32 90 42-232 38 290 28-160 20 54 16-26 14 12h210"/></svg>
+      <div class="container wide hero-grid">
+        <div class="hero-content">
+          <span class="hero-badge"><i aria-hidden="true" class="fa-solid fa-heart"></i> Senior Consultant Neurosurgeon</span>
+          <h1 class="hero-title">Meet Dr. Hitesh Chitroda — Expert Care For Your Brain &amp; Spine</h1>
+          <p class="hero-subtitle">Specialized in minimally invasive spine surgery and complex brain tumor evaluation, dedicated to excellence in brain, spine and neurological health care.</p>
+          <div class="hero-cta-group">
+            <a href="#appointment" class="btn btn-primary">Book Appointment <i aria-hidden="true" class="fa-solid fa-arrow-right arrow"></i></a>
+            <a href="tel:+919876543210" class="btn btn-outline"><i aria-hidden="true" class="fa-solid fa-phone"></i> Call Now</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <svg class="hero-cross" viewBox="0 0 590 454" aria-hidden="true">
+            <path class="cross-outer" d="M203 0h184a64 64 0 0 1 64 64v74h75a64 64 0 0 1 64 64v188a64 64 0 0 1-64 64H64a64 64 0 0 1-64-64V202a64 64 0 0 1 64-64h75V64a64 64 0 0 1 64-64z"/>
+            <path class="cross-inner" d="M215 26h160a50 50 0 0 1 50 50v88h89a50 50 0 0 1 50 50v164a50 50 0 0 1-50 50H76a50 50 0 0 1-50-50V214a50 50 0 0 1 50-50h89V76a50 50 0 0 1 50-50z"/>
+          </svg>
+          <span class="hero-plus" aria-hidden="true"></span>
+          <img class="hero-doctor" src="images/doctor-cutout.webp" width="579" height="773" alt="Dr. Hitesh Chitroda, Senior Consultant Neurosurgeon" fetchpriority="high">
+        </div>
+        <aside class="hero-quote">
+          <div class="quote-slides">
+            <p class="on">Providing advanced diagnosis, consultation, and surgical care with a patient-first approach.</p>
+            <p>Individualized treatment planning with open communication and empathetic patient guidance.</p>
+            <p>Minimally invasive spine surgery with minimal tissue disruption and fast recovery.</p>
+          </div>
+          <span>Dr. Hitesh Chitroda</span>
+          <i aria-hidden="true" class="fa-solid fa-quote-right"></i>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Stats + emergency -->
+    <section class="stats-section" aria-label="At a glance">
       <div class="container">
-        <div class="hero-grid">
-          <div class="hero-content reveal-left">
-            <div class="hero-badge">
-              <i class="fa-solid fa-award"></i>
-              <span>Senior Consultant Neurosurgeon</span>
-            </div>
-            <h1 class="hero-title">
-              Expert Neurosurgical Care For Your <span class="hero-title-gradient">Brain & Spine</span> Health
-            </h1>
-            <p class="hero-subtitle" id="typing-text">
-              Providing advanced diagnosis, consultation, and surgical care with a patient-first approach.
-            </p>
-            <div class="hero-cta-group">
-              <a href="#appointment" class="btn btn-primary btn-ripple">
-                <i class="fa-solid fa-calendar-alt"></i>
-                <span>Book Appointment</span>
-              </a>
-              <a href="tel:+919876543210" class="btn btn-secondary btn-ripple">
-                <i class="fa-solid fa-phone-volume"></i>
-                <span>Call Now</span>
-              </a>
-            </div>
-
-            <!-- Trust Badges -->
-            <div class="hero-trust-badges">
-              <div class="trust-badge-item">
-                <div class="trust-badge-num" data-target="15">15+</div>
-                <div class="trust-badge-label">Years Experience</div>
-              </div>
-              <div class="trust-badge-item">
-                <div class="trust-badge-num" data-target="3500">3,500+</div>
-                <div class="trust-badge-label">Successful Surgeries</div>
-              </div>
-              <div class="trust-badge-item">
-                <div class="trust-badge-num" data-target="5000">5,000+</div>
-                <div class="trust-badge-label">Happy Patients</div>
-              </div>
-              <div class="trust-badge-item">
-                <div class="trust-badge-num" data-target="99">99%</div>
-                <div class="trust-badge-label">Patient Satisfaction</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Doctor Floating Portrait -->
-          <div class="hero-image-container reveal-right">
-            <div class="blob-shape blob-1"></div>
-            <div class="blob-shape blob-2"></div>
-            <div class="hero-image-card glass-card">
-              <img src="images/doctor.png" alt="Dr. Hitesh Chitroda - Senior Consultant Neurosurgeon" loading="eager">
-              <div style="position: absolute; bottom: 20px; left: 20px; right: 20px; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 0.85rem 1.25rem; border-radius: 16px; border: 1px solid rgba(255,255,255,0.2); color: #fff; display: flex; align-items: center; gap: 0.85rem; box-shadow: 0 10px 25px rgba(0,0,0,0.3);">
-                <div style="width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--accent)); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; color: #fff;">
-                  <i class="fa-solid fa-user-doctor"></i>
-                </div>
-                <div>
-                  <h4 style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 800; line-height: 1.1; margin: 0; color: #FFFFFF;">Dr. Hitesh Chitroda</h4>
-                  <span style="font-size: 0.75rem; color: var(--secondary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-top: 2px;">Senior Consultant Neurosurgeon</span>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div class="stats-card">
+          <div class="stat"><strong class="stat-num" data-target="15" data-suffix="+">15+</strong><span>Years Experience</span></div>
+          <div class="stat"><strong class="stat-num" data-target="3500" data-suffix="+">3,500+</strong><span>Successful Surgeries</span></div>
+          <div class="stat"><strong class="stat-num" data-target="5000" data-suffix="+">5,000+</strong><span>Happy Patients</span></div>
+          <div class="stat"><strong class="stat-num" data-target="99" data-suffix="%">99%</strong><span>Patient Satisfaction</span></div>
         </div>
       </div>
     </section>
 
-    <!-- Emergency Information Banner -->
-    <section class="top-notice-bar" style="background: linear-gradient(90deg, #0F766E, #06B6D4); padding: 1.25rem 0;">
-      <div class="container">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-          <div>
-            <h3 style="font-family: var(--font-heading); font-size: 1.2rem; font-weight: 800; color: #fff;">
-              <i class="fa-solid fa-truck-medical"></i> Emergency Neurosurgical Consultation
-            </h3>
-            <p style="font-size: 0.9rem; color: rgba(255,255,255,0.9);">Immediate medical assessment for brain trauma, stroke, & acute spinal conditions.</p>
-          </div>
-          <a href="tel:+919876543210" class="btn btn-secondary btn-ripple" style="border-color: #fff; color: var(--primary);">
-            <i class="fa-solid fa-phone"></i> Emergency Call
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. About Doctor -->
+    <!-- 3. About -->
     <section id="about" class="about-section">
-      <div class="container">
-        <div class="section-header reveal-up">
+      <img class="doodle d-about" src="images/doodle-about-white.svg" width="390" height="600" alt="" loading="lazy">
+      <div class="container about-grid">
+        <aside class="time-card reveal">
+          <h2>Consultation Hours</h2>
+          <dl>
+            <div><dt>Monday - Saturday</dt><dd>09:00 AM - 08:00 PM</dd></div>
+            <div><dt>Sunday</dt><dd>Emergency Cases Only</dd></div>
+          </dl>
+          <a href="tel:+919876543210"><span>For Emergency Care</span>+91 98765 43210</a>
+        </aside>
+        <div class="about-copy reveal">
           <span class="section-subtitle">Meet The Specialist</span>
-          <h2 class="section-title">Dr. Hitesh Chitroda</h2>
-          <p class="section-description">Dedicated to delivering precision neurosurgical solutions with compassionate, patient-centered care.</p>
-        </div>
-
-        <div class="about-grid">
-          <div class="about-info-card glass-card reveal-left">
-            <h3 class="about-name">Dr. Hitesh Chitroda</h3>
-            <span class="about-tag">Senior Consultant Neurosurgeon</span>
-            <p class="about-bio">
-              Dr. Hitesh Chitroda is an esteemed Senior Consultant Neurosurgeon with over 15 years of surgical excellence in managing complex brain and spine disorders. Trained at premier medical institutes, Dr. Chitroda combines state-of-the-art surgical technology with evidence-based medicine to ensure optimal clinical outcomes for every patient.
-            </p>
-            <div class="about-qualifications">
-              <div class="qual-item">
-                <i class="fa-solid fa-graduation-cap"></i>
-                <span>M.Ch - Neurosurgery (Gold Medalist)</span>
-              </div>
-              <div class="qual-item">
-                <i class="fa-solid fa-user-doctor"></i>
-                <span>MS - General Surgery</span>
-              </div>
-              <div class="qual-item">
-                <i class="fa-solid fa-stethoscope"></i>
-                <span>MBBS - Bachelor of Medicine & Surgery</span>
-              </div>
-              <div class="qual-item">
-                <i class="fa-solid fa-certificate"></i>
-                <span>Fellowship in Minimally Invasive Spine Surgery (FMISS)</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Professional Timeline -->
-          <div class="timeline-container glass-card reveal-right" style="padding: 2.5rem;">
-            <h3 class="timeline-title"><i class="fa-solid fa-briefcase"></i> Professional Career Journey</h3>
-            <div class="timeline">
-              <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-year">2018 - Present</div>
-                <div class="timeline-role">Senior Consultant Neurosurgeon</div>
-                <div class="timeline-location">Apex Neuro Care & Specialty Hospital</div>
-              </div>
-              <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-year">2014 - 2018</div>
-                <div class="timeline-role">Consultant Brain & Spine Surgeon</div>
-                <div class="timeline-location">Institute of Neurological Sciences</div>
-              </div>
-              <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-year">2010 - 2014</div>
-                <div class="timeline-role">Senior Registrar - Neurosurgery</div>
-                <div class="timeline-location">Government Medical College Hospital</div>
-              </div>
-            </div>
+          <h2 class="section-title">Precision neurosurgery with compassionate, patient-centered care</h2>
+          <p class="about-bio">Dr. Hitesh Chitroda is an esteemed Senior Consultant Neurosurgeon with over 15 years of surgical excellence in managing complex brain and spine disorders. Trained at premier medical institutes, Dr. Chitroda combines state-of-the-art surgical technology with evidence-based medicine to ensure optimal clinical outcomes for every patient.</p>
+          <ul class="tick-list">
+            <li>Individualized treatment planning with open communication</li>
+            <li>Non-surgical care first, surgery only when it is needed</li>
+          </ul>
+          <div class="btn-row">
+            <a href="https://wa.me/919876543210?text=Hello%20Doctor,%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer" class="btn btn-primary">Send Message <i aria-hidden="true" class="fa-solid fa-arrow-right arrow"></i></a>
+            <a href="#online-consultation" class="btn btn-outline-dark">Video Call <i aria-hidden="true" class="fa-solid fa-arrow-right arrow"></i></a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. Neurosurgery Services (Our Expertise) -->
-    <section id="services" class="services-section">
+    <!-- 4. Services -->
+    <section id="services" class="services-section tint">
+      <img class="doodle d-tools" src="images/doodle-tools.svg" width="240" height="470" alt="" loading="lazy">
+      <img class="doodle d-stetho" src="images/doodle-stethoscope.svg" width="290" height="440" alt="" loading="lazy">
       <div class="container">
-        <div class="section-header reveal-up">
-          <span class="section-subtitle">Our Surgical Expertise</span>
-          <h2 class="section-title">Specialized Neurosurgery Services</h2>
-          <p class="section-description">World-class neurosurgical procedures combining 3D neuronavigation, microscopic precision, and keyhole minimally invasive techniques.</p>
-        </div>
-
-        <div class="services-grid">
-          <div class="service-card glass-card reveal-up">
-            <div class="service-header-row">
-              <div class="service-icon"><i class="fa-solid fa-brain"></i></div>
-              <span class="service-badge">Brain Care</span>
+        <h2 class="section-title services-heading reveal">Specialized Neurosurgery Services</h2>
+        <div class="services-list">
+          <article class="service-card reveal" id="service-1">
+            <div class="service-head">
+              <h3 class="service-title">Brain Tumor & Lesion Surgery</h3>
+              <svg class="service-art" viewBox="0 0 72 72" aria-hidden="true"><path pathLength="1" d="M36 60c-4 0-6-3-6-6-8 2-14-3-14-10-6-2-7-11-2-15-2-8 5-14 11-13 3-6 13-7 17-2 8-3 16 3 15 11 6 4 5 13-1 16 0 8-7 12-13 10-1 5-4 9-7 9z"/><path pathLength="1" d="M36 60V48c0-5-6-4-6-10M18 32c5-1 8 2 8 6M50 22c-3 1-5 4-4 7"/><path pathLength="1" class="k" d="M43 28a8 8 0 1 0 .1 0M43 23v5M43 44v5M30 36h5M51 36h5"/></svg>
             </div>
-            <h3 class="service-title">Brain Tumor & Lesion Surgery</h3>
-            <p class="service-desc">Precision neuronavigation-guided microsurgery for benign and malignant intracranial tumors with maximum brain function preservation.</p>
-            <ul class="service-highlights">
-              <li><i class="fa-solid fa-circle-check"></i> 3D Image-Guided Microsurgery</li>
-              <li><i class="fa-solid fa-circle-check"></i> Intraoperative Neuro-Monitoring</li>
-              <li><i class="fa-solid fa-circle-check"></i> Keyhole & Endoscopic Excision</li>
-            </ul>
-            <a href="#appointment" class="service-link">
-              <span>Book Consultation</span> <i class="fa-solid fa-arrow-right"></i>
-            </a>
-          </div>
-
-          <div class="service-card glass-card reveal-up">
-            <div class="service-header-row">
-              <div class="service-icon"><i class="fa-solid fa-bone"></i></div>
-              <span class="service-badge">Spine Surgery</span>
+            <div>
+              <p class="service-desc">Precision neuronavigation-guided microsurgery for benign and malignant intracranial tumors with maximum brain function preservation.</p>
+              <button type="button" class="service-toggle" aria-expanded="false" aria-controls="service-panel-1"><span>Read more</span></button>
+              <div class="service-panel" id="service-panel-1">
+                <div>
+                  <ul class="service-highlights"><li>3D Image-Guided Microsurgery</li><li>Intraoperative Neuro-Monitoring</li><li>Keyhole & Endoscopic Excision</li></ul>
+                  <a href="#appointment">Book Consultation</a>
+                </div>
+              </div>
             </div>
-            <h3 class="service-title">Minimally Invasive Spine Surgery</h3>
-            <p class="service-desc">Advanced keyhole procedures for slip discs, sciatica, and spinal canal stenosis with minimal tissue disruption and fast recovery.</p>
-            <ul class="service-highlights">
-              <li><i class="fa-solid fa-circle-check"></i> Endoscopic Microdiscectomy</li>
-              <li><i class="fa-solid fa-circle-check"></i> Spinal Decompression & Fusion</li>
-              <li><i class="fa-solid fa-circle-check"></i> 24-48 Hour Hospital Discharge</li>
-            </ul>
-            <a href="#appointment" class="service-link">
-              <span>Book Consultation</span> <i class="fa-solid fa-arrow-right"></i>
-            </a>
-          </div>
-
-          <div class="service-card glass-card reveal-up">
-            <div class="service-header-row">
-              <div class="service-icon"><i class="fa-solid fa-heart-pulse"></i></div>
-              <span class="service-badge">Vascular Neuro</span>
+          </article>
+          <article class="service-card reveal" id="service-2">
+            <div class="service-head">
+              <h3 class="service-title">Minimally Invasive Spine Surgery</h3>
+              <svg class="service-art" viewBox="0 0 72 72" aria-hidden="true"><path pathLength="1" d="M14 10h26v11H14zM14 28h26v11H14zM14 46h26v11H14z"/><path pathLength="1" d="M40 14l12 4v4l-12-2M40 32l12 4v4l-12-2M40 50l12 4v4l-12-2"/><path pathLength="1" class="k" d="M14 24.500h26M66 12L41 25"/></svg>
             </div>
-            <h3 class="service-title">Stroke & Brain Hemorrhage Care</h3>
-            <p class="service-desc">Rapid emergency evaluation, decompressive craniectomy, and surgical clot evacuation for ischemic and hemorrhagic strokes.</p>
-            <ul class="service-highlights">
-              <li><i class="fa-solid fa-circle-check"></i> Acute Stroke Protocol</li>
-              <li><i class="fa-solid fa-circle-check"></i> Aneurysm & AVM Surgery</li>
-              <li><i class="fa-solid fa-circle-check"></i> Hematoma Evacuation</li>
-            </ul>
-            <a href="#appointment" class="service-link">
-              <span>Book Consultation</span> <i class="fa-solid fa-arrow-right"></i>
-            </a>
-          </div>
-
-          <div class="service-card glass-card reveal-up">
-            <div class="service-header-row">
-              <div class="service-icon"><i class="fa-solid fa-user-injured"></i></div>
-              <span class="service-badge">Emergency Care</span>
+            <div>
+              <p class="service-desc">Advanced keyhole procedures for slip discs, sciatica, and spinal canal stenosis with minimal tissue disruption and fast recovery.</p>
+              <button type="button" class="service-toggle" aria-expanded="false" aria-controls="service-panel-2"><span>Read more</span></button>
+              <div class="service-panel" id="service-panel-2">
+                <div>
+                  <ul class="service-highlights"><li>Endoscopic Microdiscectomy</li><li>Spinal Decompression & Fusion</li><li>24-48 Hour Hospital Discharge</li></ul>
+                  <a href="#appointment">Book Consultation</a>
+                </div>
+              </div>
             </div>
-            <h3 class="service-title">Head & Spinal Trauma Care</h3>
-            <p class="service-desc">24/7 priority emergency response for traumatic brain injuries, skull fractures, and acute spinal cord compression.</p>
-            <ul class="service-highlights">
-              <li><i class="fa-solid fa-circle-check"></i> 24/7 Trauma Protocol</li>
-              <li><i class="fa-solid fa-circle-check"></i> Skull Reconstruction (Cranioplasty)</li>
-              <li><i class="fa-solid fa-circle-check"></i> ICU Neuro-Monitoring</li>
-            </ul>
-            <a href="#appointment" class="service-link">
-              <span>Book Consultation</span> <i class="fa-solid fa-arrow-right"></i>
-            </a>
-          </div>
-
-          <div class="service-card glass-card reveal-up">
-            <div class="service-header-row">
-              <div class="service-icon"><i class="fa-solid fa-person-dots-from-line"></i></div>
-              <span class="service-badge">Spinal Reconstruction</span>
+          </article>
+          <article class="service-card reveal" id="service-3">
+            <div class="service-head">
+              <h3 class="service-title">Stroke & Brain Hemorrhage Care</h3>
+              <svg class="service-art" viewBox="0 0 72 72" aria-hidden="true"><path pathLength="1" d="M36 66V46C36 36 22 36 20 22L16 8M36 46c0-12 16-12 18-26l2-12M26 33c-6 0-10 2-14 6M47 32c6 0 9 3 13 7"/><path pathLength="1" d="M20 22c-4-2-7-2-11 0M54 20c4-1 6-1 10 2"/><path pathLength="1" class="k" d="M36 40a6 6 0 1 0 .1 0"/></svg>
             </div>
-            <h3 class="service-title">Complex Spine Reconstruction</h3>
-            <p class="service-desc">Surgical correction for spinal deformities, scoliosis, spondylolisthesis, and complex revision spine surgeries.</p>
-            <ul class="service-highlights">
-              <li><i class="fa-solid fa-circle-check"></i> Spinal Deformity Correction</li>
-              <li><i class="fa-solid fa-circle-check"></i> Motion-Preserving Implants</li>
-              <li><i class="fa-solid fa-circle-check"></i> Cervical & Lumbar Fixation</li>
-            </ul>
-            <a href="#appointment" class="service-link">
-              <span>Book Consultation</span> <i class="fa-solid fa-arrow-right"></i>
-            </a>
-          </div>
-
-          <div class="service-card glass-card reveal-up">
-            <div class="service-header-row">
-              <div class="service-icon"><i class="fa-solid fa-stethoscope"></i></div>
-              <span class="service-badge">Expert Opinion</span>
+            <div>
+              <p class="service-desc">Rapid emergency evaluation, decompressive craniectomy, and surgical clot evacuation for ischemic and hemorrhagic strokes.</p>
+              <button type="button" class="service-toggle" aria-expanded="false" aria-controls="service-panel-3"><span>Read more</span></button>
+              <div class="service-panel" id="service-panel-3">
+                <div>
+                  <ul class="service-highlights"><li>Acute Stroke Protocol</li><li>Aneurysm & AVM Surgery</li><li>Hematoma Evacuation</li></ul>
+                  <a href="#appointment">Book Consultation</a>
+                </div>
+              </div>
             </div>
-            <h3 class="service-title">Neurosurgical Consultation & 2nd Opinion</h3>
-            <p class="service-desc">Comprehensive neurological clinical assessment, MRI/CT scan evaluation, and non-surgical conservative care advice.</p>
-            <ul class="service-highlights">
-              <li><i class="fa-solid fa-circle-check"></i> Detailed MRI/CT Review</li>
-              <li><i class="fa-solid fa-circle-check"></i> Non-Surgical Treatment Guidance</li>
-              <li><i class="fa-solid fa-circle-check"></i> Personalized Care Roadmap</li>
-            </ul>
-            <a href="#appointment" class="service-link">
-              <span>Book Consultation</span> <i class="fa-solid fa-arrow-right"></i>
-            </a>
-          </div>
+          </article>
+          <article class="service-card reveal" id="service-4">
+            <div class="service-head">
+              <h3 class="service-title">Head & Spinal Trauma Care</h3>
+              <svg class="service-art" viewBox="0 0 72 72" aria-hidden="true"><path pathLength="1" d="M24 64V54c-8 0-12-2-12-9l-6-2 6-11C13 16 24 8 37 8c14 0 24 11 24 24 0 10-6 14-6 22v10"/><path pathLength="1" d="M15 24l45 2M13 31l48 3"/><path pathLength="1" class="k" d="M44 9l-5 8 7 4-5 9"/></svg>
+            </div>
+            <div>
+              <p class="service-desc">24/7 priority emergency response for traumatic brain injuries, skull fractures, and acute spinal cord compression.</p>
+              <button type="button" class="service-toggle" aria-expanded="false" aria-controls="service-panel-4"><span>Read more</span></button>
+              <div class="service-panel" id="service-panel-4">
+                <div>
+                  <ul class="service-highlights"><li>24/7 Trauma Protocol</li><li>Skull Reconstruction (Cranioplasty)</li><li>ICU Neuro-Monitoring</li></ul>
+                  <a href="#appointment">Book Consultation</a>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="service-card reveal" id="service-5">
+            <div class="service-head">
+              <h3 class="service-title">Complex Spine Reconstruction</h3>
+              <svg class="service-art" viewBox="0 0 72 72" aria-hidden="true"><path pathLength="1" d="M20 8h24v13H20zM20 29h24v13H20zM20 50h24v13H20z"/><path pathLength="1" class="k" d="M54 6v60"/><path pathLength="1" class="k" d="M54 14.500H30M54 35.500H30M54 56.500H30"/></svg>
+            </div>
+            <div>
+              <p class="service-desc">Surgical correction for spinal deformities, scoliosis, spondylolisthesis, and complex revision spine surgeries.</p>
+              <button type="button" class="service-toggle" aria-expanded="false" aria-controls="service-panel-5"><span>Read more</span></button>
+              <div class="service-panel" id="service-panel-5">
+                <div>
+                  <ul class="service-highlights"><li>Spinal Deformity Correction</li><li>Motion-Preserving Implants</li><li>Cervical & Lumbar Fixation</li></ul>
+                  <a href="#appointment">Book Consultation</a>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="service-card reveal" id="service-6">
+            <div class="service-head">
+              <h3 class="service-title">Neurosurgical Consultation & 2nd Opinion</h3>
+              <svg class="service-art" viewBox="0 0 72 72" aria-hidden="true"><path pathLength="1" d="M8 8h36v46H8z"/><path pathLength="1" d="M26 16c-9 0-12 7-12 13 0 8 5 13 12 13s12-5 12-13c0-6-3-13-12-13zM26 17v24M18 25c3 0 5 2 5 5M34 25c-3 0-5 2-5 5"/><path pathLength="1" class="k" d="M48 36a11 11 0 1 0 .1 0M56 55l9 10"/></svg>
+            </div>
+            <div>
+              <p class="service-desc">Comprehensive neurological clinical assessment, MRI/CT scan evaluation, and non-surgical conservative care advice.</p>
+              <button type="button" class="service-toggle" aria-expanded="false" aria-controls="service-panel-6"><span>Read more</span></button>
+              <div class="service-panel" id="service-panel-6">
+                <div>
+                  <ul class="service-highlights"><li>Detailed MRI/CT Review</li><li>Non-Surgical Treatment Guidance</li><li>Personalized Care Roadmap</li></ul>
+                  <a href="#appointment">Book Consultation</a>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 5. Conditions Treated (Clinical Focus) -->
+    <!-- Emergency -->
+    <section class="emergency-section dark" aria-label="Emergency consultation">
+      <div class="container emergency-inner">
+        <div>
+          <span class="section-subtitle">Do You Need Emergency Care</span>
+          <h2 class="section-title">Emergency Neurosurgical Consultation</h2>
+          <p>Immediate medical assessment for brain trauma, stroke, &amp; acute spinal conditions.</p>
+        </div>
+        <a href="tel:+919876543210" class="btn btn-primary">I Need Help <i aria-hidden="true" class="fa-solid fa-arrow-right arrow"></i></a>
+      </div>
+    </section>
+
+    <!-- Qualifications -->
+    <section id="qualifications" class="qualification-section">
+      <img class="doodle d-doctor" src="images/doodle-doctor-white.svg" width="360" height="500" alt="" loading="lazy">
+      <img class="doodle d-qual" src="images/doodle-stethoscope-white.svg" width="290" height="440" alt="" loading="lazy">
+      <div class="container">
+        <div class="qual-top">
+          <h2 class="section-title reveal">Qualifications &amp; Career Journey</h2>
+          <ol class="qual-steps reveal">
+            <li><b>MBBS</b><h3>Bachelor of Medicine &amp; Surgery</h3><p>Graduation</p></li>
+            <li><b>MS</b><h3>General Surgery</h3><p>Post Graduation</p></li>
+            <li><b>M.Ch</b><h3>Neurosurgery</h3><p class="gold">Gold Medalist</p></li>
+            <li><b>FMISS</b><h3>Fellowship in Minimally Invasive Spine Surgery</h3><p>Fellowship</p></li>
+          </ol>
+        </div>
+        <ol class="career-line reveal">
+          <li><span>2010 - 2014</span><h3>Senior Registrar - Neurosurgery</h3><p>Government Medical College Hospital</p></li>
+          <li><span>2014 - 2018</span><h3>Consultant Brain &amp; Spine Surgeon</h3><p>Institute of Neurological Sciences</p></li>
+          <li><span>2018 - Present</span><h3>Senior Consultant Neurosurgeon</h3><p>Apex Neuro Care &amp; Specialty Hospital</p></li>
+        </ol>
+        <ul class="medals reveal">
+          <li><span class="badge"><b>Gold</b>Medalist</span>M.Ch Neurosurgery</li>
+          <li><span class="badge"><b>15+</b>Years</span>Experience</li>
+          <li><span class="badge"><b>3,500+</b>Done</span>Successful Surgeries</li>
+          <li><span class="badge"><b>5,000+</b>Happy</span>Patients</li>
+          <li><span class="badge"><b>99%</b>Rated</span>Patient Satisfaction</li>
+          <li><span class="badge"><b>FMISS</b>Fellow</span>Spine Surgery</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. Conditions -->
     <section id="conditions" class="conditions-section">
       <div class="container">
-        <div class="section-header reveal-up">
-          <span class="section-subtitle">Clinical Focus & Specialization</span>
+        <div class="split-head reveal">
           <h2 class="section-title">Conditions We Treat</h2>
-          <p class="section-description">Advanced microsurgical and non-surgical treatment for a broad spectrum of complex brain, spine, and nerve disorders.</p>
+          <p>Advanced microsurgical and non-surgical treatment for a broad spectrum of complex brain, spine, and nerve disorders.</p>
         </div>
-
-        <div class="conditions-container">
-          <!-- Brain Conditions Hub -->
-          <div class="condition-category-card glass-card reveal-left">
-            <div class="category-header">
-              <div class="category-icon brain"><i class="fa-solid fa-brain"></i></div>
-              <div>
-                <h3 class="category-title">Brain & Neurological Conditions</h3>
-                <span class="category-subtitle">Intracranial & Vascular Expertise</span>
-              </div>
-            </div>
-            <div class="conditions-list">
-              <div class="condition-item">
-                <div class="condition-icon"><i class="fa-solid fa-shield-virus"></i></div>
-                <div class="condition-info">
-                  <h4>Brain Tumor (Benign & Malignant)</h4>
-                  <p>Meningioma, Glioma, Pituitary Adenoma, Acoustic Neuroma</p>
-                </div>
-              </div>
-              <div class="condition-item">
-                <div class="condition-icon"><i class="fa-solid fa-heart-circle-bolt"></i></div>
-                <div class="condition-info">
-                  <h4>Stroke & Brain Hemorrhage</h4>
-                  <p>Ischemic stroke, Subdural/Epidural hematoma, Aneurysm</p>
-                </div>
-              </div>
-              <div class="condition-item">
-                <div class="condition-icon"><i class="fa-solid fa-user-injured"></i></div>
-                <div class="condition-info">
-                  <h4>Traumatic Head & Brain Injury</h4>
-                  <p>Skull fractures, concussions, and severe brain trauma</p>
-                </div>
-              </div>
-              <div class="condition-item">
-                <div class="condition-icon"><i class="fa-solid fa-droplet"></i></div>
-                <div class="condition-info">
-                  <h4>Hydrocephalus & Brain Infections</h4>
-                  <p>VP Shunt placement, ETV surgery, brain abscess treatment</p>
-                </div>
-              </div>
-              <div class="condition-item">
-                <div class="condition-icon"><i class="fa-solid fa-bolt"></i></div>
-                <div class="condition-info">
-                  <h4>Epilepsy & Trigeminal Neuralgia</h4>
-                  <p>Microvascular decompression & refractory seizure surgery</p>
-                </div>
-              </div>
-            </div>
+        <div class="conditions-map reveal">
+          <div class="c-brain">
+            <h3>Brain &amp; Neurological</h3>
+            <div class="condition-item" data-part="tumor"><h4>Brain Tumor (Benign & Malignant)</h4><p>Meningioma, Glioma, Pituitary Adenoma, Acoustic Neuroma</p></div>
+            <div class="condition-item" data-part="stroke"><h4>Stroke & Brain Hemorrhage</h4><p>Ischemic stroke, Subdural/Epidural hematoma, Aneurysm</p></div>
+            <div class="condition-item" data-part="trauma"><h4>Traumatic Head & Brain Injury</h4><p>Skull fractures, concussions, and severe brain trauma</p></div>
+            <div class="condition-item" data-part="fluid"><h4>Hydrocephalus & Brain Infections</h4><p>VP Shunt placement, ETV surgery, brain abscess treatment</p></div>
+            <div class="condition-item" data-part="nerve"><h4>Epilepsy & Trigeminal Neuralgia</h4><p>Microvascular decompression & refractory seizure surgery</p></div>
           </div>
-
-          <!-- Spine Conditions Hub -->
-          <div class="condition-category-card glass-card reveal-right">
-            <div class="category-header">
-              <div class="category-icon spine"><i class="fa-solid fa-bone"></i></div>
-              <div>
-                <h3 class="category-title">Spine & Spinal Cord Conditions</h3>
-                <span class="category-subtitle">Keyhole & Decompression Surgery</span>
-              </div>
-            </div>
-            <div class="conditions-list">
-              <div class="condition-item">
-                <div class="condition-icon"><i class="fa-solid fa-compact-disc"></i></div>
-                <div class="condition-info">
-                  <h4>Slip Disc (Herniated Disc)</h4>
-                  <p>Lumbar & cervical disc prolapse causing severe pain</p>
-                </div>
-              </div>
-              <div class="condition-item">
-                <div class="condition-icon"><i class="fa-solid fa-bolt-lightning"></i></div>
-                <div class="condition-info">
-                  <h4>Sciatica & Nerve Compression</h4>
-                  <p>Radiating leg pain, numbness, and spinal nerve pinching</p>
-                </div>
-              </div>
-              <div class="condition-item">
-                <div class="condition-icon"><i class="fa-solid fa-child-reaching"></i></div>
-                <div class="condition-info">
-                  <h4>Cervical Neck & Back Pain</h4>
-                  <p>Degenerative disc disease, spondylosis, & stiffness</p>
-                </div>
-              </div>
-              <div class="condition-item">
-                <div class="condition-icon"><i class="fa-solid fa-person-walking-with-cane"></i></div>
-                <div class="condition-info">
-                  <h4>Spinal Canal Stenosis & Spondylolisthesis</h4>
-                  <p>Spinal narrowing, cord compression, & vertebra slippage</p>
-                </div>
-              </div>
-              <div class="condition-item">
-                <div class="condition-icon"><i class="fa-solid fa-dna"></i></div>
-                <div class="condition-info">
-                  <h4>Spinal Cord Tumors & Infections</h4>
-                  <p>Intradural tumor resection & spinal tuberculosis/infection</p>
-                </div>
-              </div>
-            </div>
+          <svg class="anatomy" viewBox="50 14 300 776" aria-hidden="true">
+            <path class="a-skin" d="M104 372C128 352 150 344 150 318C150 300 152 286 146 274C130 274 106 276 98 264C92 254 96 246 94 238C88 234 88 228 92 224C87 220 87 213 91 208C92 203 86 201 80 199C68 196 66 190 72 181C80 169 86 158 86 144C80 88 122 28 200 28C282 28 316 92 308 152C304 194 284 214 280 244C277 276 290 306 304 336C326 380 330 430 326 478C322 530 304 560 306 606C308 650 332 680 336 730"/>
+            <path class="a-skin" data-part="trauma" d="M262 46C300 66 314 112 306 158"/>
+            <path class="a-brain" d="M110 138C100 92 142 46 202 46C262 46 296 92 290 134C288 152 268 164 244 162C224 176 186 178 164 164C140 168 114 160 110 138Z"/>
+            <path class="a-brain" d="M232 168C252 160 282 162 284 178C284 194 250 202 236 192C228 186 226 174 232 168ZM240 176c14-4 28-4 38 0M240 185c12-3 24-3 34 0"/>
+            <path class="a-fold" d="M122 122c10-8 22-6 26 4s14 12 22 4M130 90c10 4 18 0 22-10s14-14 22-8M176 62c-4 12 4 20 14 20s16 10 12 20M212 54c2 12 12 16 22 12s20 2 20 14M262 84c-10 4-14 14-8 22s2 18-8 20M282 122c-8 0-14 4-16 12M126 146c14 4 28 2 38-6s22-10 34-6 26 0 34-8M168 104c8-4 18 0 20 8M222 104c4-8 14-10 20-4"/>
+            <path class="a-part" data-part="tumor" d="M132 92c2-12 16-16 24-9s10 20 0 26-26-3-24-17z"/>
+            <path class="a-line" data-part="stroke" d="M196 164C192 138 200 118 194 100C190 86 198 76 206 70M196 110c14-2 24-12 38-12M194 100c-12-4-20-14-32-14"/>
+            <path class="a-part" data-part="fluid" d="M172 122c10-16 44-20 62-4c-8 2-14 2-22 0c-14-2-26 2-40 4z"/>
+            <path class="a-line" data-part="nerve" d="M204 176C184 172 164 172 142 176M142 176c-14-6-26-8-36-6M142 176c-16 4-28 10-38 20M142 176c-6 18-14 34-24 44"/>
+            <path class="a-cord" d="M206 172C214 188 226 196 237 237Q233 249 232 255Q231 260 231 265Q230 270 231 276Q232 282 234 288Q235 294 237 299Q239 304 243 310Q247 317 252 326Q256 334 260 343Q264 352 268 361Q272 369 275 379Q278 388 281 398Q283 408 285 418Q287 427 287 438Q288 449 287 459Q286 470 285 479Q283 489 280 499Q278 508 274 518Q271 528 267 539Q264 550 260 561Q255 572 253 582Q251 593 251 601Q252 610 256 621"/>
+            <g class="a-bone"><g transform="translate(223.8 232.4) rotate(19.7)"><rect x="-10.0" y="-4.9" width="20.0" height="9.9" rx="3.0"/><path d="M19.0 -3.0l14 4v4.1l-14 -2.2z"/></g><g transform="translate(219.5 245.0) rotate(17.2)"><rect x="-10.0" y="-4.9" width="20.0" height="9.9" rx="3.0"/><path d="M19.0 -3.0l14 4v4.1l-14 -2.2z"/></g><g transform="translate(216.4 258.2) rotate(8.7)"><rect x="-10.0" y="-4.9" width="20.0" height="9.9" rx="3.0"/><path d="M19.0 -3.0l14 4v4.1l-14 -2.2z"/></g><g transform="translate(216.0 271.2) rotate(-2.9)" data-part="neck"><rect x="-10.0" y="-4.9" width="20.0" height="9.9" rx="3.0"/><path d="M19.0 -3.0l14 4v4.1l-14 -2.2z"/></g><g transform="translate(217.8 284.8) rotate(-11.5)" data-part="neck"><rect x="-10.0" y="-4.9" width="20.0" height="9.9" rx="3.0"/><path d="M19.0 -3.0l14 4v4.1l-14 -2.2z"/></g><g transform="translate(221.3 297.9) rotate(-17.6)" data-part="neck"><rect x="-10.0" y="-4.9" width="20.0" height="9.9" rx="3.0"/><path d="M19.0 -3.0l14 4v4.1l-14 -2.2z"/></g><g transform="translate(226.1 310.0) rotate(-24.8)"><rect x="-10.0" y="-4.9" width="20.0" height="9.9" rx="3.0"/><path d="M19.0 -3.0l14 4v4.1l-14 -2.2z"/></g><g transform="translate(233.3 324.3) rotate(-27.9)"><rect x="-11.0" y="-6.9" width="22.0" height="13.8" rx="4.1"/><path d="M20.0 -4.1l24 13v5.8l-24 -7.2z"/></g><g transform="translate(241.8 341.0) rotate(-24.9)"><rect x="-11.3" y="-6.9" width="22.7" height="13.8" rx="4.1"/><path d="M20.4 -4.1l24 13v5.8l-24 -7.2z"/></g><g transform="translate(249.1 358.1) rotate(-22.7)"><rect x="-11.7" y="-6.9" width="23.4" height="13.8" rx="4.1"/><path d="M20.7 -4.1l24 13v5.8l-24 -7.2z"/></g><g transform="translate(256.1 375.4) rotate(-20.9)"><rect x="-12.1" y="-6.9" width="24.1" height="13.8" rx="4.1"/><path d="M21.1 -4.1l24 13v5.8l-24 -7.2z"/></g><g transform="translate(262.0 392.8) rotate(-16.7)" data-part="cord"><rect x="-12.4" y="-6.9" width="24.8" height="13.8" rx="4.1"/><path d="M21.4 -4.1l24 13v5.8l-24 -7.2z"/></g><g transform="translate(266.6 411.3) rotate(-11.6)" data-part="cord"><rect x="-12.8" y="-6.9" width="25.5" height="13.8" rx="4.1"/><path d="M21.8 -4.1l24 13v5.8l-24 -7.2z"/></g><g transform="translate(269.4 429.3) rotate(-6.2)"><rect x="-13.1" y="-6.9" width="26.2" height="13.8" rx="4.1"/><path d="M22.1 -4.1l24 13v5.8l-24 -7.2z"/></g><g transform="translate(270.2 448.4) rotate(1.5)"><rect x="-13.4" y="-6.9" width="26.9" height="13.8" rx="4.1"/><path d="M22.4 -4.1l24 13v5.8l-24 -7.2z"/></g><g transform="translate(268.4 466.8) rotate(8.9)"><rect x="-13.8" y="-6.9" width="27.6" height="13.8" rx="4.1"/><path d="M22.8 -4.1l24 13v5.8l-24 -7.2z"/></g><g transform="translate(264.6 484.9) rotate(13.8)"><rect x="-14.2" y="-6.9" width="28.3" height="13.8" rx="4.1"/><path d="M23.1 -4.1l24 13v5.8l-24 -7.2z"/></g><g transform="translate(259.7 502.6) rotate(17.0)"><rect x="-14.5" y="-6.9" width="29.0" height="13.8" rx="4.1"/><path d="M23.5 -4.1l24 13v5.8l-24 -7.2z"/></g><g transform="translate(253.3 520.2) rotate(24.0)"><rect x="-14.8" y="-6.9" width="29.7" height="13.8" rx="4.1"/><path d="M23.9 -4.1l24 13v5.8l-24 -7.2z"/></g><g transform="translate(243.5 540.2) rotate(26.2)"><rect x="-18.0" y="-9.6" width="36.0" height="19.3" rx="5.0"/><path d="M27.0 -5.8l22 4v8.1l-22 -2.2z"/></g><g transform="translate(233.8 565.1) rotate(16.8)" data-part="canal"><rect x="-18.0" y="-9.6" width="36.0" height="19.3" rx="5.0"/><path d="M27.0 -5.8l22 4v8.1l-22 -2.2z"/></g><g transform="translate(228.2 590.2) rotate(6.4)" data-part="canal"><rect x="-18.0" y="-9.6" width="36.0" height="19.3" rx="5.0"/><path d="M27.0 -5.8l22 4v8.1l-22 -2.2z"/></g><g transform="translate(230.4 616.1) rotate(-15.6)" data-part="disc"><rect x="-18.0" y="-9.6" width="36.0" height="19.3" rx="5.0"/><path d="M27.0 -5.8l22 4v8.1l-22 -2.2z"/></g><g transform="translate(239.3 640.3) rotate(-22.5)" data-part="disc"><rect x="-18.0" y="-9.6" width="36.0" height="19.3" rx="5.0"/><path d="M27.0 -5.8l22 4v8.1l-22 -2.2z"/></g><path d="M236 670C252 660 268 664 272 676C276 700 282 716 278 738C270 730 252 706 236 670Z"/></g>
+            <path class="a-line" data-part="sciatic" d="M262 664C284 676 300 704 300 744V790M268 690C284 700 298 720 300 744"/>
+            <g class="a-dot" data-for="tumor"><circle cx="146" cy="92" r="13"/><circle cx="146" cy="92" r="5"/></g><g class="a-dot" data-for="stroke"><circle cx="206" cy="70" r="13"/><circle cx="206" cy="70" r="5"/></g><g class="a-dot" data-for="trauma"><circle cx="290" cy="84" r="13"/><circle cx="290" cy="84" r="5"/></g><g class="a-dot" data-for="fluid"><circle cx="206" cy="120" r="13"/><circle cx="206" cy="120" r="5"/></g><g class="a-dot" data-for="nerve"><circle cx="142" cy="176" r="13"/><circle cx="142" cy="176" r="5"/></g><g class="a-dot" data-for="disc"><circle cx="231" cy="622" r="13"/><circle cx="231" cy="622" r="5"/></g><g class="a-dot" data-for="sciatic"><circle cx="300" cy="744" r="13"/><circle cx="300" cy="744" r="5"/></g><g class="a-dot" data-for="neck"><circle cx="217" cy="282" r="13"/><circle cx="217" cy="282" r="5"/></g><g class="a-dot" data-for="canal"><circle cx="231" cy="585" r="13"/><circle cx="231" cy="585" r="5"/></g><g class="a-dot" data-for="cord"><circle cx="268" cy="430" r="13"/><circle cx="268" cy="430" r="5"/></g>
+          </svg>
+          <div class="c-spine">
+            <h3>Spine &amp; Spinal Cord</h3>
+            <div class="condition-item" data-part="disc"><h4>Slip Disc (Herniated Disc)</h4><p>Lumbar & cervical disc prolapse causing severe pain</p></div>
+            <div class="condition-item" data-part="sciatic"><h4>Sciatica & Nerve Compression</h4><p>Radiating leg pain, numbness, and spinal nerve pinching</p></div>
+            <div class="condition-item" data-part="neck"><h4>Cervical Neck & Back Pain</h4><p>Degenerative disc disease, spondylosis, & stiffness</p></div>
+            <div class="condition-item" data-part="canal"><h4>Spinal Canal Stenosis & Spondylolisthesis</h4><p>Spinal narrowing, cord compression, & vertebra slippage</p></div>
+            <div class="condition-item" data-part="cord"><h4>Spinal Cord Tumors & Infections</h4><p>Intradural tumor resection & spinal tuberculosis/infection</p></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. Why Choose Us -->
-    <section class="why-section">
+    <!-- 6. Why choose us -->
+    <section class="why-section dark">
       <div class="container">
-        <div class="section-header reveal-up">
-          <span class="section-subtitle">Patient Advantages</span>
+        <div class="split-head reveal">
           <h2 class="section-title">Why Choose Dr. Hitesh Chitroda</h2>
-          <p class="section-description">World-class neurosurgical expertise backed by state-of-the-art infrastructure and patient-centered care.</p>
+          <p>World-class neurosurgical expertise backed by state-of-the-art infrastructure and patient-centered care.</p>
         </div>
-
-        <div class="why-grid">
-          <div class="why-card reveal-up">
-            <div class="why-icon"><i class="fa-solid fa-user-doctor"></i></div>
-            <h3 class="why-title">Experienced Neurosurgeon</h3>
-            <p class="why-desc">Over 15 years of dedicated surgical practice with thousands of successful brain and spine procedures.</p>
-          </div>
-
-          <div class="why-card reveal-up">
-            <div class="why-icon"><i class="fa-solid fa-microscope"></i></div>
-            <h3 class="why-title">Advanced Surgical Techniques</h3>
-            <p class="why-desc">Pioneering keyhole minimally invasive spine techniques ensuring minimal pain and rapid patient recovery.</p>
-          </div>
-
-          <div class="why-card reveal-up">
-            <div class="why-icon"><i class="fa-solid fa-hospital"></i></div>
-            <h3 class="why-title">Modern Medical Equipment</h3>
-            <p class="why-desc">Utilizing 3D neuronavigation, high-definition surgical microscopes, and intraoperative neuro-monitoring.</p>
-          </div>
-
-          <div class="why-card reveal-up">
-            <div class="why-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
-            <h3 class="why-title">Patient-Centered Care</h3>
-            <p class="why-desc">Individualized treatment planning with open communication and empathetic patient guidance.</p>
-          </div>
+        <div class="why-grid reveal">
+          <div class="why-item"><h3>Experienced Neurosurgeon</h3><p>Over 15 years of dedicated surgical practice with thousands of successful brain and spine procedures.</p></div>
+          <div class="why-item"><h3>Advanced Surgical Techniques</h3><p>Pioneering keyhole minimally invasive spine techniques ensuring minimal pain and rapid patient recovery.</p></div>
+          <div class="why-item"><h3>Modern Medical Equipment</h3><p>Utilizing 3D neuronavigation, high-definition surgical microscopes, and intraoperative neuro-monitoring.</p></div>
+          <div class="why-item"><h3>Patient-Centered Care</h3><p>Individualized treatment planning with open communication and empathetic patient guidance.</p></div>
         </div>
       </div>
     </section>
 
-    <!-- 7. Patient Journey -->
-    <section class="journey-section">
+    <!-- 7. Patient journey -->
+    <section id="journey" class="journey-section tint">
       <div class="container">
-        <div class="section-header reveal-up">
-          <span class="section-subtitle">Treatment Process</span>
-          <h2 class="section-title">Your Patient Care Journey</h2>
-          <p class="section-description">A structured, reassuring roadmap from your initial appointment to complete recovery.</p>
-        </div>
-
-        <div class="journey-flow reveal-up">
-          <div class="journey-step">
-            <div class="journey-step-num">1</div>
-            <h3 class="journey-step-title">Appointment Booking</h3>
-            <p class="journey-step-desc">Easy online or WhatsApp scheduling.</p>
-          </div>
-          <div class="journey-step">
-            <div class="journey-step-num">2</div>
-            <h3 class="journey-step-title">Consultation</h3>
-            <p class="journey-step-desc">Comprehensive neurological evaluation.</p>
-          </div>
-          <div class="journey-step">
-            <div class="journey-step-num">3</div>
-            <h3 class="journey-step-title">Diagnosis</h3>
-            <p class="journey-step-desc">High-precision MRI / CT scan analysis.</p>
-          </div>
-          <div class="journey-step">
-            <div class="journey-step-num">4</div>
-            <h3 class="journey-step-title">Treatment Planning</h3>
-            <p class="journey-step-desc">Custom non-surgical or surgical plan.</p>
-          </div>
-          <div class="journey-step">
-            <div class="journey-step-num">5</div>
-            <h3 class="journey-step-title">Surgery (If Required)</h3>
-            <p class="journey-step-desc">Advanced precision neurosurgery.</p>
-          </div>
-          <div class="journey-step">
-            <div class="journey-step-num">6</div>
-            <h3 class="journey-step-title">Recovery & Follow-up</h3>
-            <p class="journey-step-desc">Dedicated post-op care & rehab guidance.</p>
-          </div>
-        </div>
+        <h2 class="section-title reveal">Your Patient Care Journey</h2>
+        <p class="journey-lead reveal">A structured, reassuring roadmap from your initial appointment to complete recovery.</p>
+        <ol class="journey-flow reveal">
+          <li><svg viewBox="0 0 220 110" aria-hidden="true"><path d="M0 60H48q8 -16 16 0H78l6 11L94 10L106 91.0L114 60H128q12 -22 24 0H220"/><path class="beat" pathLength="100" style="--i:0" d="M0 60H48q8 -16 16 0H78l6 11L94 10L106 91.0L114 60H128q12 -22 24 0H220"/></svg><div><h3>Appointment Booking</h3><p>Easy online or WhatsApp scheduling.</p></div></li>
+          <li><svg viewBox="0 0 220 110" aria-hidden="true"><path d="M0 60H48q8 -13 16 0H78l6 9L94 19L106 85.4L114 60H128q12 -18 24 0H220"/><path class="beat" pathLength="100" style="--i:1" d="M0 60H48q8 -13 16 0H78l6 9L94 19L106 85.4L114 60H128q12 -18 24 0H220"/></svg><div><h3>Consultation</h3><p>Comprehensive neurological evaluation.</p></div></li>
+          <li><svg viewBox="0 0 220 110" aria-hidden="true"><path d="M0 60H48q8 -10 16 0H78l6 7L94 28L106 79.8L114 60H128q12 -14 24 0H220"/><path class="beat" pathLength="100" style="--i:2" d="M0 60H48q8 -10 16 0H78l6 7L94 28L106 79.8L114 60H128q12 -14 24 0H220"/></svg><div><h3>Diagnosis</h3><p>High-precision MRI / CT scan analysis.</p></div></li>
+          <li><svg viewBox="0 0 220 110" aria-hidden="true"><path d="M0 60H48q8 -7 16 0H78l6 5L94 37L106 74.3L114 60H128q12 -10 24 0H220"/><path class="beat" pathLength="100" style="--i:3" d="M0 60H48q8 -7 16 0H78l6 5L94 37L106 74.3L114 60H128q12 -10 24 0H220"/></svg><div><h3>Treatment Planning</h3><p>Custom non-surgical or surgical plan.</p></div></li>
+          <li><svg viewBox="0 0 220 110" aria-hidden="true"><path d="M0 60H48q8 -4 16 0H78l6 3L94 46L106 68.7L114 60H128q12 -6 24 0H220"/><path class="beat" pathLength="100" style="--i:4" d="M0 60H48q8 -4 16 0H78l6 3L94 46L106 68.7L114 60H128q12 -6 24 0H220"/></svg><div><h3>Surgery (If Required)</h3><p>Advanced precision neurosurgery.</p></div></li>
+          <li><svg viewBox="0 0 220 110" aria-hidden="true"><path d="M0 60C30 60 40 46 62 46S96 66 120 66S160 60 220 60"/><path class="beat" pathLength="100" style="--i:5" d="M0 60C30 60 40 46 62 46S96 66 120 66S160 60 220 60"/></svg><div><h3>Recovery & Follow-up</h3><p>Dedicated post-op care & rehab guidance.</p></div></li>
+        </ol>
       </div>
     </section>
 
-    <!-- 8. Clinic Gallery -->
+    <!-- 8. Gallery -->
     <section id="gallery" class="gallery-section">
-      <div class="container">
-        <div class="section-header reveal-up">
-          <span class="section-subtitle">Infrastructure</span>
-          <h2 class="section-title">Clinic Infrastructure & Gallery</h2>
-          <p class="section-description">Take a virtual tour of our modern neurosurgical consultation suite and surgical facility.</p>
+      <div class="container gallery-grid">
+        <div class="gallery-head reveal">
+          <h2 class="section-title">Clinic Infrastructure &amp; Gallery</h2>
+          <p>Take a virtual tour of our modern neurosurgical consultation suite and surgical facility.</p>
         </div>
+        <button type="button" class="gallery-item reveal">
+          <span class="gallery-photo"><img src="images/clinic1.webp" width="1024" height="1024" alt="Clinic reception and waiting lounge" loading="lazy"></span>
+          <span class="gallery-caption"><b>Modern Waiting Lounge</b> Clinic Exterior &amp; Reception</span>
+        </button>
+        <button type="button" class="gallery-item reveal">
+          <span class="gallery-photo"><img src="images/clinic2.webp" width="1024" height="1024" alt="Doctor consultation room" loading="lazy"></span>
+          <span class="gallery-caption"><b>Diagnostic Suite</b> Consultation Room</span>
+        </button>
+        <button type="button" class="gallery-item reveal">
+          <span class="gallery-photo"><img src="images/clinic3.webp" width="1024" height="1024" alt="Neurosurgical operation theatre" loading="lazy"></span>
+          <span class="gallery-caption"><b>Advanced Neurosurgical OT</b> Operation Suite</span>
+        </button>
+      </div>
+    </section>
 
-        <div class="gallery-grid">
-          <div class="gallery-item reveal-up">
-            <img src="images/clinic1.jpg" alt="Clinic Reception and Waiting Lounge" loading="lazy">
-            <div class="gallery-overlay">
-              <span class="gallery-tag">Clinic Exterior & Reception</span>
-              <h3 class="gallery-title">Modern Waiting Lounge</h3>
-            </div>
-          </div>
+    <dialog id="lightbox" class="lightbox" aria-label="Clinic photo">
+      <button type="button" data-close class="lightbox-close" aria-label="Close"><i aria-hidden="true" class="fa-solid fa-xmark"></i></button>
+      <img alt="">
+    </dialog>
 
-          <div class="gallery-item reveal-up">
-            <img src="images/clinic2.jpg" alt="Doctor Consultation Room" loading="lazy">
-            <div class="gallery-overlay">
-              <span class="gallery-tag">Consultation Room</span>
-              <h3 class="gallery-title">Diagnostic Suite</h3>
-            </div>
+    <!-- 10. Testimonials -->
+    <section id="reviews" class="testimonials-section tint">
+      <div class="container testimonials-head">
+        <div>
+          <span class="section-subtitle">Patient Experiences</span>
+          <h2 class="section-title">What Our Patients Say</h2>
+        </div>
+        <div class="slider-nav">
+          <button type="button" data-dir="-1" aria-label="Previous review"><i aria-hidden="true" class="fa-solid fa-arrow-left"></i></button>
+          <button type="button" data-dir="1" aria-label="Next review"><i aria-hidden="true" class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+      <!-- Patient photo: put the file in images/ and add it after the initials, for example
+           <span aria-hidden="true">RP<img src="images/patient-rajesh.webp" alt=""></span> -->
+      <div class="testimonials-track" tabindex="0" role="region" aria-label="Patient testimonials">
+        <article class="testimonial-card">
+          <header><span aria-hidden="true">RP</span><div><h3>Rajesh Patel</h3><p>Microdiscectomy Surgery Patient</p></div></header>
+          <div class="testimonial-body">
+            <div class="stars-rating" role="img" aria-label="5 out of 5 stars"><i aria-hidden="true" class="fa-solid fa-star"></i><i aria-hidden="true" class="fa-solid fa-star"></i><i aria-hidden="true" class="fa-solid fa-star"></i><i aria-hidden="true" class="fa-solid fa-star"></i><i aria-hidden="true" class="fa-solid fa-star"></i></div>
+            <p>"I was suffering from severe L4-L5 disc herniation and could barely walk. Dr. Hitesh Chitroda performed keyhole endoscopic spine surgery. Within 3 days I was walking pain-free! His expertise and calm demeanor gave me complete confidence."</p>
           </div>
+        </article>
+        <article class="testimonial-card">
+          <header><span aria-hidden="true">PS</span><div><h3>Priya Shah</h3><p>Brain Tumor Surgery Family</p></div></header>
+          <div class="testimonial-body">
+            <div class="stars-rating" role="img" aria-label="5 out of 5 stars"><i aria-hidden="true" class="fa-solid fa-star"></i><i aria-hidden="true" class="fa-solid fa-star"></i><i aria-hidden="true" class="fa-solid fa-star"></i><i aria-hidden="true" class="fa-solid fa-star"></i><i aria-hidden="true" class="fa-solid fa-star"></i></div>
+            <p>"Dr. Chitroda successfully operated on my mother's benign brain tumor. His precise surgical technique and compassionate post-operative care made a difficult time much easier for our family. Truly a gifted neurosurgeon."</p>
+          </div>
+        </article>
+        <article class="testimonial-card">
+          <header><span aria-hidden="true">AV</span><div><h3>Amitabh Verma</h3><p>Cervical Spine Consultation</p></div></header>
+          <div class="testimonial-body">
+            <div class="stars-rating" role="img" aria-label="5 out of 5 stars"><i aria-hidden="true" class="fa-solid fa-star"></i><i aria-hidden="true" class="fa-solid fa-star"></i><i aria-hidden="true" class="fa-solid fa-star"></i><i aria-hidden="true" class="fa-solid fa-star"></i><i aria-hidden="true" class="fa-solid fa-star"></i></div>
+            <p>"Extremely thorough neurosurgical consultation. Dr. Chitroda took the time to explain my MRI in detail and guided me towards non-surgical therapy instead of rushing into surgery. Highly honest and professional!"</p>
+          </div>
+        </article>
+      </div>
+    </section>
 
-          <div class="gallery-item reveal-up">
-            <img src="images/clinic3.jpg" alt="Neurosurgical Operation Theatre" loading="lazy">
-            <div class="gallery-overlay">
-              <span class="gallery-tag">Operation Suite</span>
-              <h3 class="gallery-title">Advanced Neurosurgical OT</h3>
-            </div>
-          </div>
+    <!-- Online consultation -->
+    <section id="online-consultation" class="video-section dark">
+      <div class="container video-grid">
+        <div class="reveal">
+          <span class="section-subtitle plain">Your Health, Your Convenience</span>
+          <h2 class="section-title">Consult Your Doctor Online — Anytime, Anywhere</h2>
+          <p class="section-description">Say goodbye to long queues and unnecessary travel. Request a video consultation and speak with Dr. Hitesh Chitroda from the comfort of your home.</p>
+          <ul class="tick-list">
+            <li>Speak with a Senior Consultant Neurosurgeon</li>
+            <li>Easy appointment booking via WhatsApp</li>
+            <li>MRI / CT report review and second opinion</li>
+            <li>Private and confidential video calls</li>
+          </ul>
+          <a href="https://wa.me/919876543210?text=Hello%20Doctor,%20I%20would%20like%20to%20book%20a%20video%20consultation." target="_blank" rel="noopener noreferrer" class="btn btn-primary">Book A Video Call <i aria-hidden="true" class="fa-solid fa-arrow-right arrow"></i></a>
+        </div>
+        <div class="video-phones">
+          <img src="images/video-1.webp" width="396" height="620" alt="Doctor on a video consultation" loading="lazy">
+          <img src="images/video-2.webp" width="344" height="505" alt="" loading="lazy">
         </div>
       </div>
     </section>
 
-    <!-- Lightbox Modal -->
-    <div id="lightbox-modal" class="lightbox-modal">
-      <span class="lightbox-close">&times;</span>
-      <div class="lightbox-content">
-        <img id="lightbox-img" src="" alt="Gallery Lightbox Preview">
-      </div>
-    </div>
-
-    <!-- 9. Appointment Section -->
-    <section id="appointment" class="appointment-section">
+    <!-- Blog -->
+    <section id="blog" class="blog-section">
       <div class="container">
-        <div class="section-header reveal-up">
+        <div class="section-header reveal">
+          <span class="section-subtitle">Doctor's Advice</span>
+          <h2 class="section-title">Your Health, In Simple Words</h2>
+        </div>
+        <div class="blog-grid reveal">
+          <article class="blog-card">
+            <img src="images/blog-1.webp" width="612" height="350" alt="A family spending time outdoors" loading="lazy">
+            <div><h3>When should I consult a Neurosurgeon?</h3><p><span><i aria-hidden="true" class="fa-regular fa-folder"></i> Brain &amp; Spine</span><span><i aria-hidden="true" class="fa-regular fa-clock"></i> 1 min read</span></p></div>
+            <a href="#faq-1" data-faq="1">Read More <i aria-hidden="true" class="fa-solid fa-arrow-right arrow"></i></a>
+          </article>
+          <article class="blog-card">
+            <img src="images/blog-2.webp" width="612" height="350" alt="A doctor explaining a chart to patients" loading="lazy">
+            <div><h3>Do I need surgery for every spine problem?</h3><p><span><i aria-hidden="true" class="fa-regular fa-folder"></i> Spine Care</span><span><i aria-hidden="true" class="fa-regular fa-clock"></i> 1 min read</span></p></div>
+            <a href="#faq-2" data-faq="2">Read More <i aria-hidden="true" class="fa-solid fa-arrow-right arrow"></i></a>
+          </article>
+          <article class="blog-card">
+            <img src="images/blog-3.webp" width="612" height="350" alt="A doctor examining a young patient" loading="lazy">
+            <div><h3>How do I prepare before neurosurgery?</h3><p><span><i aria-hidden="true" class="fa-regular fa-folder"></i> Surgery Guide</span><span><i aria-hidden="true" class="fa-regular fa-clock"></i> 1 min read</span></p></div>
+            <a href="#faq-4" data-faq="4">Read More <i aria-hidden="true" class="fa-solid fa-arrow-right arrow"></i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Appointment -->
+    <section id="appointment" class="appointment-section tint">
+      <img class="doodle d-appt" src="images/doodle-doctor.svg" width="360" height="500" alt="" loading="lazy">
+      <div class="container appointment-grid">
+        <div class="appointment-copy">
           <span class="section-subtitle">Instant Scheduling</span>
           <h2 class="section-title">Book a Consultation</h2>
-          <p class="section-description">Fill out the form below to generate a pre-formatted WhatsApp appointment booking request.</p>
+          <div class="map-container">
+            <iframe src="https://www.google.com/maps?q=Science+City+Road+Ahmedabad&amp;z=14&amp;output=embed" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map: Science City Road, Ahmedabad"></iframe>
+          </div>
         </div>
-
-        <div class="appointment-card glass-card reveal-scale">
+        <div class="appointment-card">
           <form id="appointmentForm" class="appointment-form" novalidate>
             <div class="form-group">
-              <label class="form-label" for="patientName">Patient Name *</label>
-              <input type="text" id="patientName" class="form-input" placeholder="e.g. Rahul Sharma" required>
-              <span class="error-msg"></span>
+              <label class="sr-only" for="patientName">Patient Name *</label>
+              <input type="text" id="patientName" aria-describedby="patientName-error" autocomplete="name" class="form-input" placeholder="Patient Name" required>
+              <span class="error-msg" id="patientName-error"></span>
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="patientAge">Patient Age *</label>
-              <input type="number" id="patientAge" class="form-input" placeholder="e.g. 42" min="1" max="120" required>
-              <span class="error-msg"></span>
+              <label class="sr-only" for="patientAge">Patient Age *</label>
+              <input type="number" id="patientAge" aria-describedby="patientAge-error" inputmode="numeric" class="form-input" placeholder="Patient Age" min="1" max="120" required>
+              <span class="error-msg" id="patientAge-error"></span>
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="patientGender">Gender *</label>
-              <select id="patientGender" class="form-select" required>
+              <label class="sr-only" for="patientGender">Gender *</label>
+              <select id="patientGender" aria-describedby="patientGender-error" class="form-select" required>
                 <option value="">Select Gender</option>
                 <option value="Male">Male</option>
                 <option value="Female">Female</option>
                 <option value="Other">Other</option>
               </select>
-              <span class="error-msg"></span>
+              <span class="error-msg" id="patientGender-error"></span>
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="patientPhone">Phone Number *</label>
-              <input type="tel" id="patientPhone" class="form-input" placeholder="10-digit Mobile Number" required>
-              <span class="error-msg"></span>
+              <label class="sr-only" for="patientPhone">Phone Number *</label>
+              <input type="tel" id="patientPhone" aria-describedby="patientPhone-error" autocomplete="tel" inputmode="tel" class="form-input" placeholder="Phone Number (10 digits)" required>
+              <span class="error-msg" id="patientPhone-error"></span>
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="appointmentDate">Preferred Date *</label>
-              <input type="date" id="appointmentDate" class="form-input" required>
-              <span class="error-msg"></span>
+              <label class="sr-only" for="appointmentDate">Preferred Date *</label>
+              <input type="date" id="appointmentDate" aria-describedby="appointmentDate-error" class="form-input" required>
+              <span class="error-msg" id="appointmentDate-error"></span>
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="appointmentTime">Preferred Time *</label>
-              <select id="appointmentTime" class="form-select" required>
+              <label class="sr-only" for="appointmentTime">Preferred Time *</label>
+              <select id="appointmentTime" aria-describedby="appointmentTime-error" class="form-select" required>
                 <option value="">Select Time Slot</option>
                 <option value="10:00 AM - 12:00 PM">Morning (10:00 AM - 12:00 PM)</option>
                 <option value="02:00 PM - 04:00 PM">Afternoon (02:00 PM - 04:00 PM)</option>
                 <option value="06:00 PM - 08:00 PM">Evening (06:00 PM - 08:00 PM)</option>
               </select>
-              <span class="error-msg"></span>
+              <span class="error-msg" id="appointmentTime-error"></span>
             </div>
 
             <div class="form-group full-width">
-              <label class="form-label" for="patientSymptoms">Symptoms / Reason for Visit *</label>
-              <textarea id="patientSymptoms" class="form-textarea" rows="4" placeholder="Briefly describe your symptoms e.g. Severe back pain radiating to leg, persistent headache, etc." required></textarea>
-              <span class="error-msg"></span>
+              <label class="sr-only" for="patientSymptoms">Symptoms / Reason for Visit *</label>
+              <textarea id="patientSymptoms" aria-describedby="patientSymptoms-error" class="form-textarea" rows="4" placeholder="Symptoms / reason for visit" required></textarea>
+              <span class="error-msg" id="patientSymptoms-error"></span>
             </div>
 
-            <div class="form-group full-width" style="margin-top: 1rem; text-align: center;">
-              <button type="submit" class="btn btn-accent btn-ripple" style="width: 100%; padding: 1.1rem;">
-                <i class="fa-brands fa-whatsapp" style="font-size: 1.3rem;"></i>
-                <span>Book via Official WhatsApp</span>
+            <div class="form-group full-width">
+              <button type="submit" class="btn btn-primary">
+                <span>Book via WhatsApp</span> <i aria-hidden="true" class="fa-solid fa-arrow-right arrow"></i>
               </button>
             </div>
           </form>
@@ -743,76 +684,22 @@
       </div>
     </section>
 
-    <!-- 10. Testimonials Section -->
-    <section class="testimonials-section">
-      <div class="container">
-        <div class="section-header reveal-up">
-          <span class="section-subtitle">Patient Experiences</span>
-          <h2 class="section-title">What Our Patients Say</h2>
-          <p class="section-description">Real recovery stories from individuals who received neurosurgical care under Dr. Hitesh Chitroda.</p>
-        </div>
-
-        <div class="slider-container reveal-scale">
-          <div class="slider-track">
-            <div class="testimonial-card">
-              <div class="stars-rating">
-                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-              </div>
-              <p class="testimonial-text">
-                "I was suffering from severe L4-L5 disc herniation and could barely walk. Dr. Hitesh Chitroda performed keyhole endoscopic spine surgery. Within 3 days I was walking pain-free! His expertise and calm demeanor gave me complete confidence."
-              </p>
-              <h4 class="patient-name">Rajesh Patel</h4>
-              <span class="patient-info">Microdiscectomy Surgery Patient</span>
-            </div>
-
-            <div class="testimonial-card">
-              <div class="stars-rating">
-                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-              </div>
-              <p class="testimonial-text">
-                "Dr. Chitroda successfully operated on my mother's benign brain tumor. His precise surgical technique and compassionate post-operative care made a difficult time much easier for our family. Truly a gifted neurosurgeon."
-              </p>
-              <h4 class="patient-name">Priya Shah</h4>
-              <span class="patient-info">Brain Tumor Surgery Family</span>
-            </div>
-
-            <div class="testimonial-card">
-              <div class="stars-rating">
-                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-              </div>
-              <p class="testimonial-text">
-                "Extremely thorough neurosurgical consultation. Dr. Chitroda took the time to explain my MRI in detail and guided me towards non-surgical therapy instead of rushing into surgery. Highly honest and professional!"
-              </p>
-              <h4 class="patient-name">Amitabh Verma</h4>
-              <span class="patient-info">Cervical Spine Consultation</span>
-            </div>
-          </div>
-
-          <div class="slider-controls">
-            <button class="slider-btn prev" aria-label="Previous Testimonial"><i class="fa-solid fa-chevron-left"></i></button>
-            <div class="slider-dots"></div>
-            <button class="slider-btn next" aria-label="Next Testimonial"><i class="fa-solid fa-chevron-right"></i></button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 11. FAQ Accordion -->
+    <!-- 11. FAQ -->
     <section id="faq" class="faq-section">
-      <div class="container">
-        <div class="section-header reveal-up">
+      <div class="container faq-grid">
+        <div class="section-header left reveal">
           <span class="section-subtitle">Frequently Asked Questions</span>
           <h2 class="section-title">Neurosurgery FAQs</h2>
           <p class="section-description">Clear answers to common questions regarding brain and spine care.</p>
+          <a href="#appointment" class="btn btn-primary">Ask the Doctor <i aria-hidden="true" class="fa-solid fa-arrow-right arrow"></i></a>
         </div>
-
-        <div class="faq-container reveal-up">
+        <div class="faq-container reveal">
           <div class="faq-item">
-            <div class="faq-question">
+            <h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-1">
               <span>When should I consult a Neurosurgeon?</span>
-              <i class="fa-solid fa-chevron-down faq-icon"></i>
-            </div>
-            <div class="faq-answer">
+              <i aria-hidden="true" class="fa-solid fa-chevron-down faq-icon"></i>
+            </button></h3>
+            <div class="faq-answer" id="faq-1">
               <div class="faq-answer-inner">
                 You should consult a neurosurgeon if you experience persistent back/neck pain radiating down legs or arms, numbness, limb weakness, severe unexplained headaches, seizures, or symptoms related to brain and spine conditions.
               </div>
@@ -820,11 +707,11 @@
           </div>
 
           <div class="faq-item">
-            <div class="faq-question">
+            <h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-2">
               <span>Do I need surgery for every spine problem?</span>
-              <i class="fa-solid fa-chevron-down faq-icon"></i>
-            </div>
-            <div class="faq-answer">
+              <i aria-hidden="true" class="fa-solid fa-chevron-down faq-icon"></i>
+            </button></h3>
+            <div class="faq-answer" id="faq-2">
               <div class="faq-answer-inner">
                 No. Over 80% of spine conditions can be treated effectively using non-surgical methods such as physical therapy, medications, posture correction, and targeted nerve block injections. Surgery is only recommended when conservative treatments fail or when neurological deficits occur.
               </div>
@@ -832,11 +719,11 @@
           </div>
 
           <div class="faq-item">
-            <div class="faq-question">
+            <h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-3">
               <span>What is minimally invasive spine surgery?</span>
-              <i class="fa-solid fa-chevron-down faq-icon"></i>
-            </div>
-            <div class="faq-answer">
+              <i aria-hidden="true" class="fa-solid fa-chevron-down faq-icon"></i>
+            </button></h3>
+            <div class="faq-answer" id="faq-3">
               <div class="faq-answer-inner">
                 Minimally invasive spine surgery (MISS) uses small incisions, tubular retractors, and endoscopic cameras to treat herniated discs or nerve compression. It results in significantly less muscle damage, lower infection risk, and much faster recovery.
               </div>
@@ -844,11 +731,11 @@
           </div>
 
           <div class="faq-item">
-            <div class="faq-question">
+            <h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-4">
               <span>How do I prepare before neurosurgery?</span>
-              <i class="fa-solid fa-chevron-down faq-icon"></i>
-            </div>
-            <div class="faq-answer">
+              <i aria-hidden="true" class="fa-solid fa-chevron-down faq-icon"></i>
+            </button></h3>
+            <div class="faq-answer" id="faq-4">
               <div class="faq-answer-inner">
                 Before surgery, Dr. Chitroda and his team will conduct comprehensive pre-anesthetic testing, review all imaging scans, adjust blood-thinning medications if necessary, and provide clear fasting instructions for the day of surgery.
               </div>
@@ -858,143 +745,98 @@
       </div>
     </section>
 
-    <!-- 12. Contact Section & Map -->
-    <section id="contact" class="contact-section">
-      <div class="container">
-        <div class="section-header reveal-up">
-          <span class="section-subtitle">Get In Touch</span>
-          <h2 class="section-title">Clinic Location & Contact</h2>
-          <p class="section-description">Visit our clinic or contact our support team for consultation bookings and inquiries.</p>
+    <!-- 12. Contact -->
+    <section id="contact" class="contact-section tint">
+      <div class="container contact-grid">
+        <div class="reveal">
+          <h2 class="section-title">Clinic Location &amp; Contact</h2>
+          <p class="contact-lead">Visit our clinic or contact our support team for consultation bookings and inquiries.</p>
+          <a class="contact-phone" href="tel:+919876543210">+91 98765 43210</a>
+          <a class="contact-mail" href="mailto:contact@drhiteshchitroda.com">contact@drhiteshchitroda.com</a>
         </div>
-
-        <div class="contact-grid">
-          <div class="contact-info-card reveal-left">
-            <div class="contact-item">
-              <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
-              <div class="contact-details">
-                <h4>Clinic Address</h4>
-                <p>Suite 402, Apex Neuro Care & Hospital, Science City Road, Ahmedabad, Gujarat 380060</p>
-              </div>
-            </div>
-
-            <div class="contact-item">
-              <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
-              <div class="contact-details">
-                <h4>Appointments & Inquiries</h4>
-                <p><a href="tel:+919876543210">+91 98765 43210</a></p>
-              </div>
-            </div>
-
-            <div class="contact-item">
-              <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
-              <div class="contact-details">
-                <h4>Email Support</h4>
-                <p><a href="mailto:contact@drhiteshchitroda.com">contact@drhiteshchitroda.com</a></p>
-              </div>
-            </div>
-
-            <div class="contact-item">
-              <div class="contact-icon"><i class="fa-solid fa-clock"></i></div>
-              <div class="contact-details">
-                <h4>Working Hours</h4>
-                <p>Monday - Saturday: 09:00 AM - 08:00 PM<br>Sunday: Emergency Consultations Only</p>
-              </div>
-            </div>
-
-            <a href="https://maps.google.com/?q=Science+City+Road+Ahmedabad" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-ripple">
-              <i class="fa-solid fa-diamond-turn-right"></i>
-              <span>Get Directions on Google Maps</span>
-            </a>
-          </div>
-
-          <div class="map-container reveal-right">
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3670.6784869871146!2d72.508544!3d23.072688!2m3!1f0!0f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDA0JzIxLjciTiA3MsKwMzAnMzAuOCJF!5e0!3m2!1sen!2sin!4v1650000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy" title="Dr. Hitesh Chitroda Clinic Map Location"></iframe>
-          </div>
-        </div>
+        <dl class="contact-list reveal">
+          <div><dt>Address</dt><dd>Suite 402, Apex Neuro Care &amp; Hospital, Science City Road, Ahmedabad, Gujarat 380060<br><a href="https://maps.google.com/?q=Science+City+Road+Ahmedabad" target="_blank" rel="noopener noreferrer">Get directions <i aria-hidden="true" class="fa-solid fa-arrow-right arrow"></i></a></dd></div>
+          <div><dt>Monday - Saturday</dt><dd>09:00 AM - 08:00 PM</dd></div>
+          <div><dt>Sunday</dt><dd>Emergency consultations only</dd></div>
+          <div><dt>Right now</dt><dd class="clinic-status">Mon - Sat, 09:00 AM - 08:00 PM</dd></div>
+        </dl>
       </div>
     </section>
   </main>
 
-  <!-- 13. Dual Floating Action Buttons -->
-  <div class="floating-actions-container">
-    <a href="https://wa.me/919876543210?text=Hello%20Doctor,%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer" class="floating-btn floating-whatsapp pulse-ring" aria-label="Book on WhatsApp">
-      <i class="fa-brands fa-whatsapp"></i>
-    </a>
-    <a href="tel:+919876543210" class="floating-btn floating-call" aria-label="Direct Emergency Call">
-      <i class="fa-solid fa-phone"></i>
-    </a>
-  </div>
-
-  <!-- Back to Top Button -->
-  <button class="back-to-top" aria-label="Back to Top">
-    <i class="fa-solid fa-arrow-up"></i>
-  </button>
-
-  <!-- 14. Footer -->
+  <!-- 13. Footer -->
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="#home" class="nav-logo">
-            <div class="nav-logo-icon">
-              <i class="fa-solid fa-brain"></i>
-            </div>
-            <div class="nav-logo-text">
-              <span class="nav-logo-title">Dr. Hitesh Chitroda</span>
+            <span class="nav-logo-dr">Dr.</span>
+            <span class="nav-logo-text">
+              <span class="nav-logo-title">Hitesh <b>Chitroda</b></span>
               <span class="nav-logo-subtitle">Neurosurgeon</span>
-            </div>
+            </span>
           </a>
-          <p>
-            Senior Consultant Neurosurgeon providing ultra-precision brain and spine surgical care with modern minimally invasive technology.
-          </p>
-          <div class="social-links">
-            <a href="#" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="#" class="social-btn" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
-            <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-            <a href="#" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <p>Senior Consultant Neurosurgeon providing ultra-precision brain and spine surgical care with modern minimally invasive technology.</p>
+          <form class="callback" id="callbackForm" novalidate>
+            <label class="sr-only" for="callbackPhone">Your mobile number</label>
+            <input type="tel" id="callbackPhone" inputmode="tel" autocomplete="tel" placeholder="Your mobile number" aria-describedby="callbackError">
+            <button type="submit">Call Me <i aria-hidden="true" class="fa-solid fa-arrow-right arrow"></i></button>
+          </form>
+          <p class="callback-error" id="callbackError" role="alert"></p>
+          <div class="footer-social">
+            <a href="https://wa.me/919876543210?text=Hello%20Doctor,%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i aria-hidden="true" class="fa-brands fa-whatsapp"></i></a>
+            <a href="tel:+919876543210" aria-label="Call"><i aria-hidden="true" class="fa-solid fa-phone"></i></a>
+            <a href="mailto:contact@drhiteshchitroda.com" aria-label="Email"><i aria-hidden="true" class="fa-solid fa-envelope"></i></a>
+            <a href="https://maps.google.com/?q=Science+City+Road+Ahmedabad" target="_blank" rel="noopener noreferrer" aria-label="Directions"><i aria-hidden="true" class="fa-solid fa-location-dot"></i></a>
           </div>
         </div>
-
         <div>
-          <h4 class="footer-title">Quick Links</h4>
+          <h3 class="footer-title">Services</h3>
+          <div class="footer-links">
+            <a href="#service-1">Brain Tumor &amp; Lesion Surgery</a>
+            <a href="#service-2">Minimally Invasive Spine Surgery</a>
+            <a href="#service-3">Stroke &amp; Brain Hemorrhage Care</a>
+            <a href="#service-4">Head &amp; Spinal Trauma Care</a>
+            <a href="#service-5">Complex Spine Reconstruction</a>
+          </div>
+        </div>
+        <div>
+          <h3 class="footer-title">Quick Links</h3>
           <div class="footer-links">
             <a href="#home">Home</a>
             <a href="#about">About Doctor</a>
-            <a href="#services">Services</a>
-            <a href="#conditions">Conditions Treated</a>
-            <a href="#appointment">Appointment</a>
-            <a href="#contact">Contact Us</a>
+            <a href="#gallery">Clinic</a>
+            <a href="#blog">Blog</a>
+            <a href="#faq">FAQs</a>
           </div>
         </div>
-
         <div>
-          <h4 class="footer-title">Neurosurgery Services</h4>
-          <div class="footer-links">
-            <a href="#services">Brain Surgery Consultation</a>
-            <a href="#services">Spine Surgery</a>
-            <a href="#services">Brain Tumor Evaluation</a>
-            <a href="#services">Stroke Assessment</a>
-            <a href="#services">Minimally Invasive Spine Surgery</a>
-          </div>
-        </div>
-
-        <div>
-          <h4 class="footer-title">Clinic Working Hours</h4>
-          <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><strong style="color: #fff;">Monday - Saturday:</strong><br>09:00 AM - 08:00 PM</p>
-          <p style="font-size: 0.9rem; margin-bottom: 1rem;"><strong style="color: #fff;">Sunday:</strong><br>Emergency Cases Only</p>
-          <a href="#appointment" class="btn btn-primary btn-ripple" style="padding: 0.65rem 1.25rem; font-size: 0.85rem;">
-            <span>Book Appointment</span>
-          </a>
+          <h3 class="footer-title">Contact</h3>
+          <p>Suite 402, Apex Neuro Care &amp; Hospital, Science City Road, Ahmedabad, Gujarat 380060</p>
+          <h4>Email Us</h4>
+          <a href="mailto:contact@drhiteshchitroda.com">contact@drhiteshchitroda.com</a>
+          <h4>Call Now</h4>
+          <a href="tel:+919876543210">+91 98765 43210</a>
         </div>
       </div>
-
       <div class="footer-bottom">
-        <p>&copy; 2026 Dr. Hitesh Chitroda (Senior Consultant Neurosurgeon). All Rights Reserved. Designed for GitHub Pages.</p>
+        <p>&copy; <a href="#home">Dr. Hitesh Chitroda</a> 2026. All Rights Reserved.</p>
+        <p>Mon - Sat: 09:00 AM - 08:00 PM</p>
       </div>
     </div>
   </footer>
 
-  <!-- Scripts -->
+  <!-- Quick contact: bottom bar on phones, side tab on desktop -->
+  <nav class="quick-bar" aria-label="Quick contact">
+    <a href="tel:+919876543210"><i aria-hidden="true" class="fa-solid fa-phone"></i><span>Call</span></a>
+    <a href="https://wa.me/919876543210?text=Hello%20Doctor,%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer"><i aria-hidden="true" class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></a>
+    <a href="https://maps.google.com/?q=Science+City+Road+Ahmedabad" target="_blank" rel="noopener noreferrer"><i aria-hidden="true" class="fa-solid fa-location-dot"></i><span>Directions</span></a>
+    <a href="#appointment" class="quick-book"><i aria-hidden="true" class="fa-solid fa-calendar-check"></i><span>Book</span></a>
+  </nav>
+
+  <button type="button" class="back-to-top" aria-label="Back to top"><i aria-hidden="true" class="fa-solid fa-arrow-up"></i></button>
+  <div class="toast" role="status" aria-live="polite"></div>
+
   <script src="js/script.js"></script>
 </body>
 </html>
